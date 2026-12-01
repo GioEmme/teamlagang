@@ -138,7 +138,11 @@ export default function Stagione2627Page() {
             <Stat k="Round" v={`${season.rounds}`} sub="prove in campionato" />
             <Stat k="Categorie" v={`${season.classes.length}`} sub="classi ammesse" />
             <Stat k="Validi" v="4 / 5" sub="migliori risultati" />
-            <Stat k="Iscrizione" v={`${season.fees.oneClass}€`} sub="1 categoria" />
+            <Stat
+              k="Iscrizione"
+              v={`${season.fees.oneClass}–${Math.max(...season.fees.withTyres.map((f) => f.price))}€`}
+              sub="per categoria"
+            />
           </div>
         </div>
       </section>
@@ -438,17 +442,50 @@ export default function Stagione2627Page() {
             </h2>
           </Reveal>
 
+          <Reveal>
+            <p className="mb-6 max-w-3xl text-sm md:text-base text-ink-dim leading-relaxed">
+              Da {season.fees.withTyresFrom} l'iscrizione di{" "}
+              <span className="text-ink">
+                Vaschetta, FWD, GT / LMH (LM+40), Stock e Modificata
+              </span>{" "}
+              comprende anche il costo delle gomme.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
+            {season.fees.withTyres.map((f, i) => (
+              <Reveal key={f.price} delay={i * 0.05}>
+                <div className="bg-bg border-2 border-yellow p-8 md:p-10 h-full flex flex-col">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-yellow mb-4">
+                    {f.classes.join(" · ")}
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-display text-7xl md:text-8xl text-ink leading-none">
+                      {f.price}
+                    </span>
+                    <span className="text-display text-3xl md:text-4xl text-yellow leading-none">
+                      €
+                    </span>
+                  </div>
+                  <div className="mt-2 font-mono text-xs uppercase tracking-widest text-ink-dim">
+                    per categoria · gomme comprese
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <Reveal>
-              <div className="bg-bg border-2 border-yellow p-8 md:p-10 h-full flex flex-col">
-                <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-yellow mb-4">
-                  1 categoria
+              <div className="bg-bg-elev border border-white/10 p-8 md:p-10 h-full flex flex-col">
+                <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-ink-faint mb-4">
+                  Pan car 1/12 · GT12 / LMH · 1 categoria
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="text-display text-7xl md:text-8xl text-ink leading-none">
                     {season.fees.oneClass}
                   </span>
-                  <span className="text-display text-3xl md:text-4xl text-yellow leading-none">
+                  <span className="text-display text-3xl md:text-4xl text-ink-dim leading-none">
                     €
                   </span>
                 </div>
@@ -460,7 +497,7 @@ export default function Stagione2627Page() {
             <Reveal delay={0.05}>
               <div className="bg-bg-elev border border-white/10 p-8 md:p-10 h-full flex flex-col">
                 <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-ink-faint mb-4">
-                  2 categorie
+                  Pan car 1/12 · GT12 / LMH · 2 categorie
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className="text-display text-7xl md:text-8xl text-ink leading-none">

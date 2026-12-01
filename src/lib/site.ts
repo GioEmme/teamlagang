@@ -174,7 +174,19 @@ export const site = {
       { date: "28 Febbraio 2027", title: "Campionato Italiano Indoor - ACI", label: "Gara titolata" },
       { date: "21 Marzo 2027", title: "5ª Prova Italian Indoor Series ’26/27", round: 5, iis: true },
     ],
-    fees: { oneClass: 30, twoClasses: 40, lateSurcharge: 10 },
+    fees: {
+      // Pan car 1/12 e GT12 / LMH: quota per numero di categorie
+      oneClass: 30,
+      twoClasses: 40,
+      lateSurcharge: 10,
+      // Comunicazione del club (dicembre 2026): quota a categoria, gomme comprese.
+      // "LM+40" è la GT / LMH 1/10 (su myrcm "LM +40 Masters").
+      withTyres: [
+        { classes: ["Vaschetta", "FWD", "GT / LMH (LM+40)"], price: 55 },
+        { classes: ["Touring Stock", "Touring Modificata"], price: 58 },
+      ],
+      withTyresFrom: "dicembre 2026",
+    },
     // Report pubblicati in public/articoli/, collegati all'evento myrcm (dId).
     reports: {
       100934: "/articoli/iis-2026-r2/index.html",
