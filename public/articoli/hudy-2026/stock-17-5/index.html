@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock 17.5 · Trofeo Hudy Series</title>
+<meta name="description" content="Diciotto piloti, la categoria più affollata della giornata. Guido Carbognani si prende la prima finale, Tommaso Vidotto la seconda e la terza, dove deve battere tre avversari che si alternano in testa.">
+<meta property="og:title" content="In quattro al comando · Stock 17.5 · Trofeo Hudy Series">
+<meta property="og:description" content="Diciotto piloti, la categoria più affollata della giornata. Guido Carbognani si prende la prima finale, Tommaso Vidotto la seconda e la terza, dove deve battere tre avversari che si alternano in testa.">
+<meta property="og:image" content="https://teamlagang.it/articoli/hudy-2026/stock-17-5/clips/podio.jpg">
+<meta property="og:url" content="https://teamlagang.it/articoli/hudy-2026/stock-17-5/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Articolo Trofeo Hudy Series: stessa palette della pagina del trofeo (notte, magenta, ciano) */
+:root{
+  --night:#120f24; --night-2:#1c1736; --panel:#221c40; --rule:#3a3360;
+  --magenta:#ec129c; --cyan:#0ab8f9; --violet:#8c2bd6; --teal:#22e0b4;
+  --ink:#f3f1fb; --muted:#aaa6c4;
+  --f-wide:"Michroma","Eurostile","Arial",sans-serif;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:1.12rem;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:var(--cyan)}
+main{max-width:46rem;margin:0 auto;padding:0 16px 4rem;display:flex;flex-direction:column;gap:2rem}
+
+.catnav{display:flex;flex-wrap:wrap;gap:.5rem}
+.catnav a,.catnav span{font-family:var(--f-cond);font-weight:700;font-size:1rem;letter-spacing:.04em;text-decoration:none;color:var(--ink);
+  border:1px solid var(--rule);border-radius:4px;padding:.3rem .75rem}
+.catnav a:hover{border-color:var(--cyan)}
+.catnav a[aria-current=page]{background:linear-gradient(135deg,var(--magenta),var(--violet));border-color:transparent}
+.catnav span{color:#6f6a92;border-style:dashed}
+
+header{position:relative;padding:1.8rem 1.6rem;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 0% 0%,rgba(236,18,156,.5),transparent 55%),radial-gradient(circle at 100% 100%,rgba(10,184,249,.45),transparent 55%),linear-gradient(135deg,var(--night-2),#151233)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;
+  background-image:radial-gradient(circle,rgba(10,184,249,.9) 1.4px,transparent 1.6px);background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(115deg,transparent 35%,#000 80%);mask-image:linear-gradient(115deg,transparent 35%,#000 80%)}
+header::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;
+  background:repeating-linear-gradient(-12deg,transparent 0 22px,rgba(236,18,156,.7) 22px 23px,transparent 23px 47px,rgba(10,184,249,.6) 47px 48px)}
+.tag{display:inline-block;font-family:var(--f-wide);font-size:.72rem;letter-spacing:.06em;color:var(--magenta);border:2px solid var(--magenta);border-radius:4px;padding:.2rem .55rem;background:rgba(18,15,36,.6)}
+h1{font-family:var(--f-wide);font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,6vw,2.7rem);line-height:1.1;margin:.8rem 0}
+.dek{font-size:1.15rem;font-style:italic;color:#dcd8ef;margin:0 0 1rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-family:var(--f-cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.92rem;color:var(--muted)}
+.meta b{color:var(--ink)}
+
+.divider{display:flex;align-items:center;gap:.9rem;margin:.6rem 0 0}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.divider::after{background:linear-gradient(90deg,var(--magenta),transparent)}
+.divider i{width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--ink);background:linear-gradient(135deg,var(--cyan),var(--magenta))}
+section{display:flex;flex-direction:column;gap:1.1rem}
+h2{font-family:var(--f-wide);font-weight:400;font-size:clamp(1rem,3.4vw,1.3rem);letter-spacing:.06em;text-transform:uppercase;margin:0;white-space:nowrap}
+p{margin:0}
+
+.stat{display:flex;align-items:center;gap:.9rem 1.2rem;flex-wrap:wrap;padding:1rem 1.2rem;background:var(--panel);border-radius:10px;border-left:4px solid var(--magenta)}
+.stat b{font-family:var(--f-wide);font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{flex:1 1 14rem;min-width:0;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.2;font-size:1.02rem;color:var(--cyan)}
+
+.result{display:flex;flex-direction:column;gap:1rem}
+.podium{list-style:none;margin:0;padding:1.3rem 1rem;text-align:center;background:var(--night-2);border-radius:12px}
+.podium li{font-family:var(--f-wide);text-transform:uppercase;font-size:clamp(.85rem,2.8vw,1.1rem);letter-spacing:.03em;margin:.2rem 0}
+.podium li:nth-child(even){color:#6f6a92}
+.podium li b{color:var(--magenta);font-weight:400}
+.others{font-size:.98rem;color:var(--muted)}
+.photo-soon{padding:.6rem .9rem;border:1px dashed var(--cyan);border-radius:8px;font-family:var(--f-cond);color:var(--cyan)}
+footer{font-size:.9rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:1.1rem}
+figure.clip{margin:0;background:var(--panel);border-radius:12px;overflow:hidden;border:2px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--teal),var(--violet),var(--magenta)) border-box}figure.clip video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}figure.clip figcaption{display:flex;flex-direction:column;gap:.15rem;padding:.7rem 1rem .85rem;font-family:var(--f-cond);font-size:1.05rem;line-height:1.35}figure.clip .who{font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-size:.9rem}figure.clip .src{font-size:.85rem;color:var(--muted)}
+figure.photo{margin:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:linear-gradient(var(--night),var(--night)) padding-box,linear-gradient(135deg,var(--teal),var(--violet),var(--magenta)) border-box}figure.photo img{width:100%;height:auto}
+.top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem 1rem;padding:1.1rem 0}.top .rcl{height:26px;width:auto;border-radius:3px}.top .hudy{height:36px;width:auto}.top .host{font-family:var(--f-cond);font-weight:700;font-style:italic;font-size:1.1rem;letter-spacing:.06em;color:var(--muted)}
+:root{--f-display:var(--f-cond);--bg:var(--night);--kerb:var(--cyan)}
+:root{--onair:#c8102e;--onair-ink:#b00d26}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--onair-ink:#ff6b6b}}:root[data-theme="dark"]{--onair-ink:#ff6b6b}.mic{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.18em}.segui{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.15rem;line-height:1;color:#fff;background:var(--onair);border:0;border-radius:999px;padding:.5rem .95rem .5rem .8rem}.segui .rec{width:.55rem;height:.55rem;border-radius:50%;background:#fff;animation:rec 1.6s ease-in-out infinite}@keyframes rec{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.segui .rec{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}header .segui{cursor:pointer;align-self:flex-start;width:auto;margin:.2rem 0 .9rem}header .segui:hover{filter:brightness(1.1)}header .segui:focus-visible{outline:3px solid var(--kerb);outline-offset:3px}dialog.tease{max-width:min(24rem,calc(100vw - 2rem));border:0;border-top:6px solid var(--onair);border-radius:8px;padding:1.6rem 1.5rem 1.3rem;background:var(--bg);color:var(--ink);text-align:center}dialog.tease::backdrop{background:rgba(10,10,12,.7)}dialog.tease .mic{width:2.4rem;height:2.4rem;color:var(--onair-ink)}dialog.tease p{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.15;text-transform:uppercase;margin:.6rem 0 1.2rem}dialog.tease button{font-family:var(--f-display);font-weight:700;font-size:1.1rem;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--onair);border:0;border-radius:4px;padding:.55rem 1.3rem;cursor:pointer}dialog.tease button:focus-visible{outline:3px solid var(--kerb);outline-offset:3px}.ospite{background:var(--onair);color:#fff;border-radius:8px;padding:1.6rem 1.4rem 1.8rem;scroll-margin-top:1rem}.ospite h2{color:#fff;margin:0 0 1.2rem;display:flex;align-items:center;gap:.5rem}.ospite .body{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:center}.ospite video{display:block;width:min(100%,17rem);height:auto;aspect-ratio:478/850;border-radius:6px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.35)}.ospite .cap{flex:1 1 13rem;font-family:var(--f-display);line-height:1.2}.ospite .cap .lbl{display:block;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;opacity:.85}.ospite .cap .name{display:block;font-weight:800;text-transform:uppercase;font-size:2.2rem;line-height:1;margin:.3rem 0 .5rem}.ospite .cap .res{display:block;font-size:1.25rem}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img class="rcl" src="/rclandia-logo.png" alt="RcLandia" width="1090" height="157"><span class="host">ospita</span><img class="hudy" src="../img/hudy-logo.png" alt="HUDY" width="870" height="266"></div>
+<nav class="catnav" aria-label="Categorie del Trofeo Hudy Series"><a href="../lmh/index.html">1/12 LMH</a><a href="../1-12/index.html">1/12</a><a href="../stock-17-5/index.html" aria-current="page">Stock 17.5</a><a href="../gt/index.html">GT</a><a href="../vaschetta/index.html">Vaschetta</a><a href="../fwd/index.html">FWD</a><a href="../modificata/index.html">Modificata</a></nav>
+
+<header>
+  <span class="tag">#STOCK</span>
+  <h1>In quattro al comando</h1>
+  <p class="dek">Diciotto piloti, la categoria più affollata della giornata. Guido Carbognani si prende la prima finale, Tommaso Vidotto la seconda e la terza, dove deve battere tre avversari che si alternano in testa.</p>
+  <div class="meta"><span><b>Domenica 29 novembre 2026</b></span><span>RcLandia, Scandiano (RE)</span></div>
+</header>
+
+<div class="divider"><i></i><h2>La mattina</h2><i></i></div>
+<section>
+  <p>Diciotto iscritti, divisi in due gruppi. In quello dei più veloci Guido Carbognani vince tutte e tre le qualifiche. Nella seconda e nella terza è l'unico a chiudere ventiquattro giri, e nella terza firma il nuovo record della categoria: 24 giri in 5:12.574.</p>
+  <aside class="stat"><b>24</b><span>giri in 5:12.574, il record della categoria in qualifica: Carbognani è l'unico ad arrivarci, due volte</span></aside>
+  <p>Nell'altro gruppo si dividono le manche Roberto Tassinari e Nicolò Finotto, che si guadagnano gli ultimi due posti della finale A.</p>
+  <p>In griglia: Carbognani, Tommaso Vidotto, Mattia Ciurlante, Alessio Forgnoli, Bruno Rampini, Flavio Paladin, Luca Rampini, Luca Giovannini, Finotto e Tassinari. Bruno Rampini, due settimane prima, aveva vinto la giornata della Stock nella 3ª prova dell'Italian Indoor Series.</p>
+</section>
+
+<div class="divider"><i></i><h2>Finale A1</h2><i></i></div>
+<section>
+  <p>Carbognani parte dalla pole e conduce dall'inizio alla fine, chiudendo con 1.173 su Vidotto. Terzo Ciurlante, quarto Forgnoli, quinto Bruno Rampini: i primi cinque restano nello stesso ordine dal primo giro alla bandiera.</p>
+  <aside class="stat"><b>12.624</b><span>il giro più veloce della giornata e nuovo record della categoria, di Vidotto nella prima finale</span></aside>
+  <p>Paladin non completa il primo giro, Luca Rampini si ferma dopo sette.</p>
+</section>
+
+<div class="divider"><i></i><h2>Finale A2</h2><i></i></div>
+<section>
+  <p>Al quarto giro Carbognani sbaglia da solo e scivola dal primo al quarto posto, e Vidotto passa al comando. Vidotto se ne va: è l'unico a completare ventitré giri.</p>
+  <figure class="clip">
+    <video src="clips/a2-carbognani-errore.mp4" poster="clips/a2-carbognani-errore.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale A2 · quarto giro</span><span>Carbognani sbaglia da solo e Vidotto passa al comando.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <aside class="stat"><b>23</b><span>i giri di Vidotto nella seconda finale: nessun altro ci arriva</span></aside>
+  <p>Ciurlante è secondo dal quarto giro, Carbognani risale fino al terzo posto al dodicesimo. Bruno Rampini non completa il primo giro.</p>
+</section>
+
+<div class="divider"><i></i><h2>Finale A3</h2><i></i></div>
+<section>
+  <p>La terza è la finale più combattuta della giornata. Al termine del secondo giro Vidotto e Carbognani sono separati da quattro centesimi. Al terzo giro Vidotto arriva addosso a Carbognani: stavolta il contatto è suo, e lo pagano entrambi, con oltre quattro secondi persi a testa. Il comando passa a Ciurlante, con Forgnoli subito dietro.</p>
+  <figure class="clip">
+    <video src="clips/a3-contatto-vidotto-carbognani.mp4" poster="clips/a3-contatto-vidotto-carbognani.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale A3 · terzo giro</span><span>Vidotto arriva addosso a Carbognani: perdono entrambi oltre quattro secondi.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <aside class="stat"><b>0.040</b><span>secondi tra Vidotto e Carbognani al termine del secondo giro della terza finale</span></aside>
+  <p>All'undicesimo giro Forgnoli passa Ciurlante, ma al dodicesimo resta rallentato da un incidente in pista e perde tre secondi e mezzo. Ciurlante torna davanti, e intanto Vidotto è risalito secondo.</p>
+  <figure class="clip">
+    <video src="clips/a3-forgnoli-rallentato.mp4" poster="clips/a3-forgnoli-rallentato.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale A3 · dodicesimo giro</span><span>Forgnoli, appena passato al comando, resta rallentato da un incidente in pista.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <p>Da lì Vidotto gli si incolla: 0.250 al diciannovesimo giro, 0.160 al ventesimo. Al ventunesimo lo passa con un sorpasso pulito poco prima del traguardo, e chiude con 0.808 di vantaggio. Forgnoli è terzo, a meno di mezzo secondo da Ciurlante. Carbognani si ferma dopo sei giri, Bruno Rampini dopo uno.</p>
+  <figure class="clip">
+    <video src="clips/a3-sorpasso-vidotto.mp4" poster="clips/a3-sorpasso-vidotto.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale A3 · ventunesimo giro</span><span>Il sorpasso pulito di Vidotto su Ciurlante, poco prima del traguardo.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <aside class="stat"><b>4</b><span>piloti diversi al comando nella terza finale: Carbognani, Vidotto, Ciurlante e Forgnoli</span></aside>
+  <aside class="stat"><b>1.276</b><span>secondi tra il primo e il terzo al traguardo della terza finale</span></aside>
+  <p>Con due vittorie Vidotto vince la giornata, davanti a Carbognani e Ciurlante.</p>
+</section>
+
+<div class="divider"><i></i><h2>La Finale B</h2><i></i></div>
+<section>
+  <p>Otto piloti in griglia, con Raimondo Giordano in pole davanti a Matteo Rovai. Marco Puleo non prende il via in nessuna delle tre manche.</p>
+  <p>Nella prima Giordano conduce dall'inizio alla fine. Nella seconda guida per sei giri, al settimo sbaglia da solo sulla boa del traguardo, perde quasi sette secondi e lascia il comando a Rovai, che vince. Nella terza è di nuovo in testa, ma all'ottavo giro lo passa Mattia Perego, che vince, mentre Giordano si ferma dopo nove giri.</p>
+  <figure class="clip">
+    <video src="clips/b2-giordano-boa.mp4" poster="clips/b2-giordano-boa.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale B2 · settimo giro</span><span>Giordano sbaglia da solo sulla boa del traguardo e perde il comando.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <aside class="stat"><b>3</b><span>vincitori diversi nelle tre finali B: Giordano, Rovai e Perego</span></aside>
+  <p>Con un primo e un secondo posto Rovai vince la Finale B, davanti a Perego e Carlo Zangrando.</p>
+</section>
+
+<div class="divider"><i></i><h2>Il podio</h2><i></i></div>
+<div class="result">
+  <figure class="photo"><img src="clips/podio.jpg" alt="Il podio della Stock 17.5 al Trofeo Hudy Series: Vidotto primo al centro, Carbognani secondo, Ciurlante terzo" width="1600" height="900"></figure>
+  <ol class="podium" aria-label="Podio di giornata">
+    <li><b>P1</b> Tommaso Vidotto</li>
+    <li>seconda e terza finale, record sul giro</li>
+    <li><b>P2</b> Guido Carbognani</li>
+    <li>prima finale e pole</li>
+    <li><b>P3</b> Mattia Ciurlante</li>
+    <li>due volte secondo</li>
+  </ol>
+  <p class="others">4. Alessio Forgnoli · 5. Luca Rampini · 6. Flavio Paladin · 7. Luca Giovannini · 8. Bruno Rampini · 9. Roberto Tassinari · 10. Nicolò Finotto</p>
+  <figure class="photo"><img src="clips/podio-b.jpg" alt="Il podio della Finale B della Stock 17.5: Rovai primo al centro, Perego secondo, Zangrando terzo" width="1600" height="900"></figure>
+  <ol class="podium" aria-label="Podio della Finale B">
+    <li><b>P1</b> Matteo Rovai</li>
+    <li>seconda finale B</li>
+    <li><b>P2</b> Mattia Perego</li>
+    <li>terza finale B</li>
+    <li><b>P3</b> Carlo Zangrando</li>
+    <li>terzo nella seconda e nella terza finale B</li>
+  </ol>
+  <p class="others">11. Matteo Rovai · 12. Mattia Perego · 13. Carlo Zangrando · 14. Raimondo Giordano · 15. Andrea Bonciani · 16. Marco Valerio · 17. Alex Pederzini · 18. Marco Puleo</p>
+</div>
+
+<footer>Classifiche e tempi dai report ufficiali di cronometraggio MyRCM. <a href="../index.html">Tutti i report del Trofeo Hudy Series</a>.</footer>
+</main>
+</body>
+</html>

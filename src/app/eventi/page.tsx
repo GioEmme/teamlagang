@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
@@ -121,14 +122,23 @@ export default async function EventiPage({
                 const past = isPast(e);
                 const regOpen = e.registrationStatus === "open" && !past;
                 const report = past ? site.season.reports[e.myrcmId] : undefined;
+                const hudy = site.season.eventThemes[e.myrcmId] === "hudy";
                 return (
                   <Reveal key={e.myrcmId}>
-                    <div className="grid grid-cols-12 gap-4 py-6 md:py-8 px-2 md:px-4 hover:bg-bg-elev transition-colors">
+                    <div
+                      className={
+                        hudy
+                          ? "event-hudy grid grid-cols-12 gap-4 py-6 md:py-8 px-4 md:px-6"
+                          : "grid grid-cols-12 gap-4 py-6 md:py-8 px-2 md:px-4 hover:bg-bg-elev transition-colors"
+                      }
+                    >
                       <div className="col-span-12 md:col-span-2 flex md:flex-col gap-3 md:gap-2 items-center md:items-start">
                         <span
                           className={
                             "inline-flex items-center font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border " +
-                            (past
+                            (hudy
+                              ? "text-[#ec129c] border-[#ec129c]/70 bg-[#120f24]/60"
+                              : past
                               ? "text-ink-faint border-white/15 bg-white/[0.02]"
                               : "text-yellow border-yellow/40 bg-yellow/5")
                           }
@@ -138,17 +148,27 @@ export default async function EventiPage({
                         <time
                           className={
                             "font-mono text-sm " +
-                            (past ? "text-ink-dim" : "text-yellow")
+                            (hudy ? "text-[#0ab8f9]" : past ? "text-ink-dim" : "text-yellow")
                           }
                         >
                           {fmtDate(e.startDate)}
                         </time>
                       </div>
-                      <div className="col-span-12 md:col-span-7">
+                      <div className="col-span-12 md:col-span-7 flex items-center gap-4">
+                        {hudy ? (
+                          <Image
+                            src="/articoli/hudy-2026/img/hudy-series.jpg"
+                            alt="Hudy Series"
+                            width={64}
+                            height={64}
+                            className="event-hudy-logo shrink-0"
+                          />
+                        ) : null}
+                        <div>
                         <div
                           className={
                             "text-display text-2xl md:text-3xl leading-tight " +
-                            (past ? "text-ink-dim" : "text-ink")
+                            (hudy ? "event-hudy-title" : past ? "text-ink-dim" : "text-ink")
                           }
                         >
                           {e.name}
@@ -158,6 +178,7 @@ export default async function EventiPage({
                             fino al {fmtDate(e.endDate)}
                           </div>
                         ) : null}
+                        </div>
                       </div>
                       <div className="col-span-12 md:col-span-3 flex flex-col md:items-end gap-2 self-center">
                         <div className="font-mono text-xs uppercase tracking-widest text-ink-dim text-left md:text-right">
@@ -192,7 +213,11 @@ export default async function EventiPage({
                           <ReportModal
                             href={report}
                             title={`Report · ${e.name}`}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 border border-yellow/50 text-yellow font-mono text-[10px] uppercase tracking-widest font-semibold hover:bg-yellow hover:text-bg transition-colors"
+                            className={
+                              hudy
+                                ? "btn-hudy inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest font-semibold"
+                                : "inline-flex items-center gap-2 px-3 py-1.5 border border-yellow/50 text-yellow font-mono text-[10px] uppercase tracking-widest font-semibold hover:bg-yellow hover:text-bg transition-colors"
+                            }
                           >
                             Leggi il report <span>→</span>
                           </ReportModal>

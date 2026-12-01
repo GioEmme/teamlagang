@@ -459,3 +459,56 @@ html.lenis body {
     opacity: 0;
   }
 }
+
+/* ------------------------------------------------------------------
+   Evento con grafica Hudy Series in /eventi (stessa palette del report
+   public/articoli/hudy-2026: notte, magenta e ciano al neon, retina di puntini)
+   ------------------------------------------------------------------ */
+.event-hudy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(236, 18, 156, 0.45), transparent 55%) padding-box,
+    radial-gradient(circle at 100% 100%, rgba(10, 184, 249, 0.4), transparent 55%) padding-box,
+    linear-gradient(135deg, #1c1736, #151233) padding-box,
+    linear-gradient(135deg, #22e0b4, #8c2bd6, #ec129c) border-box;
+}
+.event-hudy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.3;
+  background-image: radial-gradient(circle, rgba(10, 184, 249, 0.9) 1.4px, transparent 1.6px);
+  background-size: 12px 12px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 85%);
+  mask-image: linear-gradient(115deg, transparent 35%, #000 85%);
+}
+.event-hudy-title {
+  background: linear-gradient(90deg, #22e0b4, #0ab8f9 35%, #b46cff 65%, #ec129c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.event-hudy-logo {
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: linear-gradient(#120f24, #120f24) padding-box,
+    linear-gradient(135deg, #22e0b4, #8c2bd6, #ec129c) border-box;
+}
+.btn-hudy {
+  color: #fff;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #ec129c, #8c2bd6 55%, #0ab8f9);
+  box-shadow: 0 0 0 0 rgba(236, 18, 156, 0);
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-hudy:hover,
+.btn-hudy:focus-visible {
+  filter: brightness(1.12);
+  box-shadow: 0 0 18px rgba(236, 18, 156, 0.55);
+}

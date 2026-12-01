@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trofeo Hudy Series · RcLandia</title>
+<meta name="description" content="Il Trofeo Hudy Series a RcLandia, Scandiano: sette categorie raccontate finale dopo finale.">
+<meta property="og:title" content="Trofeo Hudy Series · RcLandia">
+<meta property="og:description" content="Sette categorie raccontate finale dopo finale.">
+<meta property="og:image" content="https://teamlagang.it/articoli/hudy-2026/img/hudy-series.jpg">
+<meta property="og:url" content="https://teamlagang.it/articoli/hudy-2026/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Look Hudy Series: notte blu, magenta e ciano al neon, retina di puntini, linee di velocità.
+   Elementi ripresi come concetto da hudy.net: etichetta "codice", divisore con rombo, numero grande con etichetta impilata. */
+:root{
+  --night:#120f24; --night-2:#1c1736; --panel:#221c40; --rule:#3a3360;
+  --magenta:#ec129c; --cyan:#0ab8f9; --violet:#8c2bd6; --teal:#22e0b4;
+  --ink:#f3f1fb; --muted:#aaa6c4;
+  --f-wide:"Michroma","Eurostile","Arial",sans-serif;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:1.08rem;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--cyan)}
+main{max-width:72rem;margin:0 auto;padding:0 16px 4rem}
+
+/* barra alta */
+
+/* hero con retina e linee */
+.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center;
+  padding:2.2rem;border-radius:18px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(circle at 0% 0%,rgba(236,18,156,.55),transparent 55%),
+    radial-gradient(circle at 100% 100%,rgba(10,184,249,.5),transparent 55%),
+    linear-gradient(135deg,var(--night-2),#151233)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;
+  background-image:radial-gradient(circle,rgba(10,184,249,.9) 1.4px,transparent 1.6px);background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 75%);mask-image:linear-gradient(115deg,transparent 30%,#000 75%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;
+  background:repeating-linear-gradient(-12deg,transparent 0 22px,rgba(236,18,156,.7) 22px 23px,transparent 23px 47px,rgba(10,184,249,.6) 47px 48px)}
+.tag{display:inline-block;font-family:var(--f-wide);font-size:.78rem;letter-spacing:.06em;color:var(--magenta);
+  border:2px solid var(--magenta);border-radius:4px;padding:.25rem .6rem;background:rgba(18,15,36,.6)}
+.hero h1{font-family:var(--f-wide);font-weight:400;text-transform:uppercase;font-size:clamp(1.9rem,5.4vw,3.4rem);line-height:1.08;margin:.8rem 0 .9rem;letter-spacing:.01em;
+  text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--teal),var(--cyan) 35%,var(--violet) 65%,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .dek{font-size:1.15rem;color:#dcd8ef;max-width:34rem;margin:0 0 1.2rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-family:var(--f-cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.95rem;color:var(--muted)}
+.meta b{color:var(--ink)}
+.art{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  border:3px solid transparent;background:linear-gradient(var(--night),var(--night)) padding-box,linear-gradient(135deg,var(--teal),var(--violet),var(--magenta)) border-box}
+
+/* divisore con rombo */
+.divider{display:flex;align-items:center;gap:1rem;margin:2.4rem 0 1.6rem}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.divider::after{background:linear-gradient(90deg,var(--magenta),transparent)}
+.divider i{width:14px;height:14px;transform:rotate(45deg);border:2px solid var(--ink);background:linear-gradient(135deg,var(--cyan),var(--magenta))}
+.divider h2{margin:0;font-family:var(--f-wide);font-weight:400;font-size:clamp(1rem,3vw,1.35rem);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* numeri grandi con etichetta impilata */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0}
+.num{display:flex;align-items:center;gap:.7rem;padding:1rem 1.1rem;background:var(--panel);border-radius:10px}
+.num b{font-family:var(--f-wide);font-weight:400;font-size:clamp(2rem,6vw,3rem);line-height:1;color:var(--ink)}
+.num span{font-family:var(--f-cond);font-weight:800;text-transform:uppercase;letter-spacing:.08em;line-height:1.05;font-size:1rem;color:var(--cyan)}
+.num span em{display:block;font-style:normal;color:var(--magenta)}
+
+/* card categorie */
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:1.2rem}
+.card{display:flex;flex-direction:column;height:100%;background:var(--panel);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none}
+.card .vis{position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:1rem;isolation:isolate;overflow:hidden;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--teal),var(--violet),var(--magenta)) 1}.card .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.card .vis::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(18,15,36,.88))}
+.card .cls{font-family:var(--f-wide);font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.05;text-transform:uppercase;text-shadow:0 2px 10px rgba(18,15,36,.6)}
+.card .txt{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card .soon{font-family:var(--f-cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:var(--muted)}
+.card .win{font-family:var(--f-cond);font-size:1.25rem;letter-spacing:.02em;color:var(--muted)}
+.card .win b{color:var(--ink)}
+.card .code{align-self:flex-start;font-family:var(--f-wide);font-size:.72rem;color:var(--magenta);border:2px solid var(--magenta);border-radius:4px;padding:.15rem .45rem}
+
+/* righe di specifiche alternate (stile scheda prodotto) */
+.spec{text-align:center;margin:0;padding:1.4rem 1rem;background:var(--night-2);border-radius:12px}
+.spec p{margin:.15rem 0;font-family:var(--f-wide);text-transform:uppercase;font-size:clamp(.8rem,2.6vw,1.05rem);letter-spacing:.04em}
+.spec p:nth-child(even){color:#6f6a92}
+
+footer{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+.proto{margin:1rem 0 0;padding:.6rem .9rem;border:1px dashed var(--cyan);border-radius:8px;font-family:var(--f-cond);font-size:1rem;color:var(--cyan)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:1.4rem}
+  .art{order:-1;max-width:22rem}
+  .nums{grid-template-columns:1fr}
+}
+.top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem 1rem;padding:1.1rem 0}.top .rcl{height:26px;width:auto;border-radius:3px}.top .hudy{height:36px;width:auto}.top .host{font-family:var(--f-cond);font-weight:700;font-style:italic;font-size:1.1rem;letter-spacing:.06em;color:var(--muted)}
+:root{--f-display:var(--f-cond);--bg:var(--night);--kerb:var(--cyan)}
+:root{--onair:#c8102e;--onair-ink:#b00d26}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--onair-ink:#ff6b6b}}:root[data-theme="dark"]{--onair-ink:#ff6b6b}.mic{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.18em}.segui{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.15rem;line-height:1;color:#fff;background:var(--onair);border:0;border-radius:999px;padding:.5rem .95rem .5rem .8rem}.segui .rec{width:.55rem;height:.55rem;border-radius:50%;background:#fff;animation:rec 1.6s ease-in-out infinite}@keyframes rec{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.segui .rec{animation:none}}
+.teaser{display:flex;flex-direction:column;align-items:center;gap:1rem;margin:0 0 2rem;padding:1.8rem 1.2rem;text-align:center;border:4px solid var(--onair);border-radius:18px;background:rgba(200,16,46,.08)}.teaser .segui{font-size:1.4rem;padding:.6rem 1.2rem .6rem 1rem}.teaser p{margin:0;max-width:38rem;font-style:italic;font-size:1.15rem;line-height:1.5;color:var(--ink)}.card .txt{position:relative}.card .txt:has(.onair) .tit{padding-right:3.4rem}.card .onair{position:absolute;top:1rem;right:1.1rem;z-index:2;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--onair);color:#fff;font-size:1.25rem;box-shadow:0 0 0 3px rgba(15,16,19,.55)}.card .onair::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--onair);animation:onair-ring 1.8s ease-out infinite;pointer-events:none}.card .onair .mic{animation:onair-beat 1.8s ease-in-out infinite}@keyframes onair-ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}@keyframes onair-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.card .onair::after,.card .onair .mic{animation:none}.card .onair::after{opacity:0}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card .txt{position:relative}.card .txt:has(.onair) .tit,.card .txt:has(.onair) .win{padding-right:3.4rem}
+.card{transition:transform .15s ease}.card:hover,.card:focus-visible{transform:translateY(-3px)}.card:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.card .tit{font-family:var(--f-wide);font-size:clamp(1.05rem,2.6vw,1.3rem);line-height:1.2;text-transform:uppercase;color:var(--ink)}@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img class="rcl" src="/rclandia-logo.png" alt="RcLandia" width="1090" height="157"><span class="host">ospita</span><img class="hudy" src="img/hudy-logo.png" alt="HUDY" width="870" height="266"></div>
+
+<header class="hero">
+  <div>
+    <span class="tag">#TROFEO-2026</span>
+    <h1>Trofeo <span>Hudy Series</span></h1>
+    <p class="dek">Sette categorie, una domenica a RcLandia: il Trofeo Hudy Series raccontato finale dopo finale.</p>
+    <div class="meta"><span><b>Domenica 29 novembre 2026</b></span><span>RcLandia, Scandiano (RE)</span></div>
+  </div>
+  <img class="art" src="img/hudy-series.jpg" alt="Logo Hudy Series" width="720" height="720">
+</header>
+
+<div class="divider"><i></i><h2>La giornata</h2><i></i></div>
+<div class="nums">
+  <div class="num"><b>7</b><span>categorie<em>in pista</em></span></div>
+  <div class="num"><b>24</b><span>finali<em>A e B</em></span></div>
+  <div class="num"><b>65</b><span>iscrizioni<em>sette categorie</em></span></div>
+</div>
+
+<div style="height:1.6rem"></div>
+<div class="teaser"><span class="segui"><span class="rec" aria-hidden="true"></span>Segui il <svg class="mic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="vh">microfono</span></span><p>Anche al Trofeo Hudy Series c'è una voce da ascoltare. Di chi? Scopritelo voi.</p></div>
+<div class="divider"><i></i><h2>I report</h2><i></i></div>
+<ul class="cards">
+  <li><a class="card" href="lmh/index.html"><div class="vis"><img src="lmh/clips/podio.jpg" alt="Il podio della 1/12 LMH" loading="lazy" width="1600" height="900"><span class="cls">1/12 LMH</span></div><div class="txt"><span class="onair" role="img" aria-label="Con il video dell'ospite"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="code">#LMH</span><span class="tit">Due a uno, a parti invertite</span><span class="win">Vince <b>Alberto Montecchi</b></span></div></a></li>
+  <li><a class="card" href="1-12/index.html"><div class="vis"><img src="1-12/clips/podio.jpg" alt="Il podio della 1/12" loading="lazy" width="1600" height="900"><span class="cls">1/12</span></div><div class="txt"><span class="code">#1-12</span><span class="tit">Centoventi su centoventi</span><span class="win">Vince <b>Riccardo Fenili</b></span></div></a></li>
+  <li><a class="card" href="stock-17-5/index.html"><div class="vis"><img src="stock-17-5/clips/podio.jpg" alt="Il podio della Stock 17.5" loading="lazy" width="1600" height="900"><span class="cls">Stock 17.5</span></div><div class="txt"><span class="code">#STOCK</span><span class="tit">In quattro al comando</span><span class="win">Vince <b>Tommaso Vidotto</b></span></div></a></li>
+  <li><a class="card" href="gt/index.html"><div class="vis"><img src="gt/clips/podio.jpg" alt="Il podio della GT" loading="lazy" width="1600" height="900"><span class="cls">GT</span></div><div class="txt"><span class="code">#GT</span><span class="tit">La serie si ferma a undici</span><span class="win">Vince <b>Enrico Rabitti</b></span></div></a></li>
+  <li><a class="card" href="vaschetta/index.html"><div class="vis"><img src="vaschetta/clips/podio.jpg" alt="Il podio della Vaschetta" loading="lazy" width="1600" height="900"><span class="cls">Vaschetta</span></div><div class="txt"><span class="code">#VASCHETTA</span><span class="tit">Una sola parentesi</span><span class="win">Vince <b>Matteo Violi</b></span></div></a></li>
+  <li><a class="card" href="fwd/index.html"><div class="vis"><img src="fwd/clips/podio.jpg" alt="Il podio della FWD" loading="lazy" width="1600" height="900"><span class="cls">FWD</span></div><div class="txt"><span class="code">#FWD</span><span class="tit">Il duello alle sue spalle</span><span class="win">Vince <b>Luca Giovannoni</b></span></div></a></li>
+  <li><a class="card" href="modificata/index.html"><div class="vis"><img src="modificata/clips/podio.jpg" alt="Il podio della Modificata" loading="lazy" width="1600" height="900"><span class="cls">Modificata</span></div><div class="txt"><span class="code">#MOD</span><span class="tit">Mai oltre un secondo</span><span class="win">Vince <b>Filippo Domanin</b></span></div></a></li>
+</ul>
+
+<div class="divider"><i></i><h2>Tre su tre</h2><i></i></div>
+<div class="spec">
+  <p>Riccardo Fenili · 1/12</p>
+  <p>tre finali su tre</p>
+  <p>Luca Giovannoni · FWD</p>
+  <p>tre finali su tre</p>
+</div>
+
+<footer>Classifiche e tempi dai report ufficiali di cronometraggio MyRCM. Loghi HUDY e Hudy Series dei rispettivi proprietari. <a href="https://teamlagang.it/">Torna a teamlagang.it</a>.</footer>
+</main>
+</body>
+</html>

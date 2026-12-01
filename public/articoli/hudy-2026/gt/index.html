@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GT · Trofeo Hudy Series</title>
+<meta name="description" content="Nella 3ª prova dell'Italian Indoor Series Enrico Rabitti aveva vinto tutte le sei manche, tre qualifiche e tre finali. Al Trofeo Hudy Series ne vince altre cinque di fila: la dodicesima gliela toglie Leonardo Tagliavini, nella terza finale.">
+<meta property="og:title" content="La serie si ferma a undici · GT · Trofeo Hudy Series">
+<meta property="og:description" content="Nella 3ª prova dell'Italian Indoor Series Enrico Rabitti aveva vinto tutte le sei manche, tre qualifiche e tre finali. Al Trofeo Hudy Series ne vince altre cinque di fila: la dodicesima gliela toglie Leonardo Tagliavini, nella terza finale.">
+<meta property="og:image" content="https://teamlagang.it/articoli/hudy-2026/gt/clips/podio.jpg">
+<meta property="og:url" content="https://teamlagang.it/articoli/hudy-2026/gt/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Articolo Trofeo Hudy Series: stessa palette della pagina del trofeo (notte, magenta, ciano) */
+:root{
+  --night:#120f24; --night-2:#1c1736; --panel:#221c40; --rule:#3a3360;
+  --magenta:#ec129c; --cyan:#0ab8f9; --violet:#8c2bd6; --teal:#22e0b4;
+  --ink:#f3f1fb; --muted:#aaa6c4;
+  --f-wide:"Michroma","Eurostile","Arial",sans-serif;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:1.12rem;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:var(--cyan)}
+main{max-width:46rem;margin:0 auto;padding:0 16px 4rem;display:flex;flex-direction:column;gap:2rem}
+
+.catnav{display:flex;flex-wrap:wrap;gap:.5rem}
+.catnav a,.catnav span{font-family:var(--f-cond);font-weight:700;font-size:1rem;letter-spacing:.04em;text-decoration:none;color:var(--ink);
+  border:1px solid var(--rule);border-radius:4px;padding:.3rem .75rem}
+.catnav a:hover{border-color:var(--cyan)}
+.catnav a[aria-current=page]{background:linear-gradient(135deg,var(--magenta),var(--violet));border-color:transparent}
+.catnav span{color:#6f6a92;border-style:dashed}
+
+header{position:relative;padding:1.8rem 1.6rem;border-radius:16px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 0% 0%,rgba(236,18,156,.5),transparent 55%),radial-gradient(circle at 100% 100%,rgba(10,184,249,.45),transparent 55%),linear-gradient(135deg,var(--night-2),#151233)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;
+  background-image:radial-gradient(circle,rgba(10,184,249,.9) 1.4px,transparent 1.6px);background-size:12px 12px;
+  -webkit-mask-image:linear-gradient(115deg,transparent 35%,#000 80%);mask-image:linear-gradient(115deg,transparent 35%,#000 80%)}
+header::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;
+  background:repeating-linear-gradient(-12deg,transparent 0 22px,rgba(236,18,156,.7) 22px 23px,transparent 23px 47px,rgba(10,184,249,.6) 47px 48px)}
+.tag{display:inline-block;font-family:var(--f-wide);font-size:.72rem;letter-spacing:.06em;color:var(--magenta);border:2px solid var(--magenta);border-radius:4px;padding:.2rem .55rem;background:rgba(18,15,36,.6)}
+h1{font-family:var(--f-wide);font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,6vw,2.7rem);line-height:1.1;margin:.8rem 0}
+.dek{font-size:1.15rem;font-style:italic;color:#dcd8ef;margin:0 0 1rem}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-family:var(--f-cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.92rem;color:var(--muted)}
+.meta b{color:var(--ink)}
+
+.divider{display:flex;align-items:center;gap:.9rem;margin:.6rem 0 0}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.divider::after{background:linear-gradient(90deg,var(--magenta),transparent)}
+.divider i{width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--ink);background:linear-gradient(135deg,var(--cyan),var(--magenta))}
+section{display:flex;flex-direction:column;gap:1.1rem}
+h2{font-family:var(--f-wide);font-weight:400;font-size:clamp(1rem,3.4vw,1.3rem);letter-spacing:.06em;text-transform:uppercase;margin:0;white-space:nowrap}
+p{margin:0}
+
+.stat{display:flex;align-items:center;gap:.9rem 1.2rem;flex-wrap:wrap;padding:1rem 1.2rem;background:var(--panel);border-radius:10px;border-left:4px solid var(--magenta)}
+.stat b{font-family:var(--f-wide);font-weight:400;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{flex:1 1 14rem;min-width:0;font-family:var(--f-cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.2;font-size:1.02rem;color:var(--cyan)}
+
+.result{display:flex;flex-direction:column;gap:1rem}
+.podium{list-style:none;margin:0;padding:1.3rem 1rem;text-align:center;background:var(--night-2);border-radius:12px}
+.podium li{font-family:var(--f-wide);text-transform:uppercase;font-size:clamp(.85rem,2.8vw,1.1rem);letter-spacing:.03em;margin:.2rem 0}
+.podium li:nth-child(even){color:#6f6a92}
+.podium li b{color:var(--magenta);font-weight:400}
+.others{font-size:.98rem;color:var(--muted)}
+.photo-soon{padding:.6rem .9rem;border:1px dashed var(--cyan);border-radius:8px;font-family:var(--f-cond);color:var(--cyan)}
+footer{font-size:.9rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:1.1rem}
+figure.clip{margin:0;background:var(--panel);border-radius:12px;overflow:hidden;border:2px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--teal),var(--violet),var(--magenta)) border-box}figure.clip video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}figure.clip figcaption{display:flex;flex-direction:column;gap:.15rem;padding:.7rem 1rem .85rem;font-family:var(--f-cond);font-size:1.05rem;line-height:1.35}figure.clip .who{font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);font-size:.9rem}figure.clip .src{font-size:.85rem;color:var(--muted)}
+figure.photo{margin:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:linear-gradient(var(--night),var(--night)) padding-box,linear-gradient(135deg,var(--teal),var(--violet),var(--magenta)) border-box}figure.photo img{width:100%;height:auto}
+.top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem 1rem;padding:1.1rem 0}.top .rcl{height:26px;width:auto;border-radius:3px}.top .hudy{height:36px;width:auto}.top .host{font-family:var(--f-cond);font-weight:700;font-style:italic;font-size:1.1rem;letter-spacing:.06em;color:var(--muted)}
+:root{--f-display:var(--f-cond);--bg:var(--night);--kerb:var(--cyan)}
+:root{--onair:#c8102e;--onair-ink:#b00d26}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--onair-ink:#ff6b6b}}:root[data-theme="dark"]{--onair-ink:#ff6b6b}.mic{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.18em}.segui{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.15rem;line-height:1;color:#fff;background:var(--onair);border:0;border-radius:999px;padding:.5rem .95rem .5rem .8rem}.segui .rec{width:.55rem;height:.55rem;border-radius:50%;background:#fff;animation:rec 1.6s ease-in-out infinite}@keyframes rec{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.segui .rec{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}header .segui{cursor:pointer;align-self:flex-start;width:auto;margin:.2rem 0 .9rem}header .segui:hover{filter:brightness(1.1)}header .segui:focus-visible{outline:3px solid var(--kerb);outline-offset:3px}dialog.tease{max-width:min(24rem,calc(100vw - 2rem));border:0;border-top:6px solid var(--onair);border-radius:8px;padding:1.6rem 1.5rem 1.3rem;background:var(--bg);color:var(--ink);text-align:center}dialog.tease::backdrop{background:rgba(10,10,12,.7)}dialog.tease .mic{width:2.4rem;height:2.4rem;color:var(--onair-ink)}dialog.tease p{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1.15;text-transform:uppercase;margin:.6rem 0 1.2rem}dialog.tease button{font-family:var(--f-display);font-weight:700;font-size:1.1rem;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--onair);border:0;border-radius:4px;padding:.55rem 1.3rem;cursor:pointer}dialog.tease button:focus-visible{outline:3px solid var(--kerb);outline-offset:3px}.ospite{background:var(--onair);color:#fff;border-radius:8px;padding:1.6rem 1.4rem 1.8rem;scroll-margin-top:1rem}.ospite h2{color:#fff;margin:0 0 1.2rem;display:flex;align-items:center;gap:.5rem}.ospite .body{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:center}.ospite video{display:block;width:min(100%,17rem);height:auto;aspect-ratio:478/850;border-radius:6px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.35)}.ospite .cap{flex:1 1 13rem;font-family:var(--f-display);line-height:1.2}.ospite .cap .lbl{display:block;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;opacity:.85}.ospite .cap .name{display:block;font-weight:800;text-transform:uppercase;font-size:2.2rem;line-height:1;margin:.3rem 0 .5rem}.ospite .cap .res{display:block;font-size:1.25rem}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img class="rcl" src="/rclandia-logo.png" alt="RcLandia" width="1090" height="157"><span class="host">ospita</span><img class="hudy" src="../img/hudy-logo.png" alt="HUDY" width="870" height="266"></div>
+<nav class="catnav" aria-label="Categorie del Trofeo Hudy Series"><a href="../lmh/index.html">1/12 LMH</a><a href="../1-12/index.html">1/12</a><a href="../stock-17-5/index.html">Stock 17.5</a><a href="../gt/index.html" aria-current="page">GT</a><a href="../vaschetta/index.html">Vaschetta</a><a href="../fwd/index.html">FWD</a><a href="../modificata/index.html">Modificata</a></nav>
+
+<header>
+  <span class="tag">#GT</span>
+  <h1>La serie si ferma a undici</h1>
+  <p class="dek">Nella 3ª prova dell'Italian Indoor Series Enrico Rabitti aveva vinto tutte le sei manche, tre qualifiche e tre finali. Al Trofeo Hudy Series ne vince altre cinque di fila: la dodicesima gliela toglie Leonardo Tagliavini, nella terza finale.</p>
+  <div class="meta"><span><b>Domenica 29 novembre 2026</b></span><span>RcLandia, Scandiano (RE)</span></div>
+</header>
+
+<div class="divider"><i></i><h2>La mattina</h2><i></i></div>
+<section>
+  <p>Sette iscritti. Rabitti è il più veloce nelle prove libere e vince tutte e tre le qualifiche, sempre davanti a Leonardo Tagliavini. Nella terza firma il giro più veloce della giornata, 13.572, nuovo record della categoria.</p>
+  <aside class="stat"><b>13.572</b><span>il giro più veloce della giornata e nuovo record della categoria, di Enrico Rabitti nella terza qualifica</span></aside>
+  <p>In griglia: Rabitti, Tagliavini, Igor Sciri, Roberto Rampini, Giampiero Ferri, Alessandro Lonardi e Riccardo Diamanti.</p>
+</section>
+
+<div class="divider"><i></i><h2>Finale A1</h2><i></i></div>
+<section>
+  <p>Rabitti conduce dall'inizio alla fine e chiude con un giro di vantaggio su tutti: è l'unico a completarne ventuno. Dietro di lui Tagliavini e Sciri restano secondo e terzo dal primo giro alla bandiera. Rampini e Ferri si scambiano il quarto posto per un solo giro, poi Rampini se lo tiene fino alla fine.</p>
+  <aside class="stat"><b>21</b><span>i giri di Rabitti nella prima e nella seconda finale: in entrambe è l'unico, tutti gli altri finiscono doppiati</span></aside>
+</section>
+
+<div class="divider"><i></i><h2>Finale A2</h2><i></i></div>
+<section>
+  <p>La seconda è una copia della prima. Rabitti sempre al comando, ancora unico a ventuno giri. Tagliavini è secondo, Sciri terzo, Rampini quarto. Ferri si ferma dopo due giri.</p>
+</section>
+
+<div class="divider"><i></i><h2>Finale A3</h2><i></i></div>
+<section>
+  <p>Rabitti parte di nuovo davanti, ma al quinto giro sbaglia da solo poco prima del traguardo: perde oltre sette secondi, Tagliavini passa al comando e lui scivola quarto, dietro Roberto Rampini. All'ottavo giro, nello yin e yang prima del traguardo, lo attacca e lo tocca. Il contatto è suo, e Rabitti aspetta che Rampini riparta: ripassano sul traguardo nello stesso ordine, con sei secondi persi a testa. Rabitti lo supera al tredicesimo giro e chiude terzo, doppiato.</p>
+  <figure class="clip">
+    <video src="clips/a3-rabitti-errore.mp4" poster="clips/a3-rabitti-errore.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale A3 · quinto giro</span><span>Rabitti sbaglia da solo poco prima del traguardo e perde il comando.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <figure class="clip">
+    <video src="clips/a3-contatto-rabitti-rampini.mp4" poster="clips/a3-contatto-rabitti-rampini.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale A3 · ottavo giro</span><span>Il contatto nello yin e yang e Rabitti che aspetta la ripartenza di Rampini.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <p>Tagliavini guida fino alla bandiera e vince con 1.803 su Sciri. Ferri al decimo giro colpisce i travetti in fondo al rettilineo, vicino alla prima curva, e procede a lungo molto lentamente, come se avesse un problema. Poi riparte, ma quel giro gli costa venticinque secondi. Lonardi e Diamanti non prendono il via.</p>
+  <figure class="clip">
+    <video src="clips/a3-ferri-travetti.mp4" poster="clips/a3-ferri-travetti.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+    <figcaption><span class="who">Finale A3 · decimo giro</span><span>Ferri colpisce i travetti vicino alla prima curva, procede lentamente e poi riparte.</span><span class="src">Video pullstart.tv</span></figcaption>
+  </figure>
+  <aside class="stat"><b>16</b><span>i giri al comando di Tagliavini nella terza finale, dal quinto alla bandiera</span></aside>
+  <p>Con le prime due finali Rabitti vince comunque la giornata, davanti a Tagliavini e Sciri.</p>
+</section>
+
+<div class="divider"><i></i><h2>Il podio</h2><i></i></div>
+<div class="result">
+  <figure class="photo"><img src="clips/podio.jpg" alt="Il podio della GT al Trofeo Hudy Series: Rabitti primo al centro, Tagliavini secondo, Sciri terzo" width="1600" height="900"></figure>
+  <ol class="podium" aria-label="Podio di giornata">
+    <li><b>P1</b> Enrico Rabitti</li>
+    <li>prima e seconda finale, pole e record</li>
+    <li><b>P2</b> Leonardo Tagliavini</li>
+    <li>terza finale</li>
+    <li><b>P3</b> Igor Sciri</li>
+    <li>sul podio in tutte e tre le finali</li>
+  </ol>
+  <p class="others">4. Roberto Rampini · 5. Giampiero Ferri · 6. Alessandro Lonardi · 7. Riccardo Diamanti</p>
+  <aside class="stat"><b>11</b><span>le manche vinte di fila da Rabitti tra la 3ª prova dell'Italian Indoor Series e il Trofeo Hudy Series: sei più cinque</span></aside>
+  <aside class="stat"><b>46/62</b><span>i giri al comando di Rabitti nelle tre finali; gli altri sedici sono tutti di Tagliavini</span></aside>
+</div>
+
+<footer>Classifiche e tempi dai report ufficiali di cronometraggio MyRCM. <a href="../index.html">Tutti i report del Trofeo Hudy Series</a>.</footer>
+</main>
+</body>
+</html>

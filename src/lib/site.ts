@@ -192,7 +192,12 @@ export const site = {
     reports: {
       100934: "/articoli/iis-2026-r2/index.html",
       100935: "/articoli/iis-2026-r3/index.html",
+      100936: "/articoli/hudy-2026/index.html",
     } as Record<number, string>,
+    // Eventi con una grafica dedicata nella lista di /eventi (vedi .event-hudy in globals.css).
+    eventThemes: {
+      100936: "hudy",
+    } as Record<number, "hudy">,
     paymentEmail: "info@teamlagang.it",
   },
   social: {
