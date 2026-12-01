@@ -448,7 +448,9 @@ export default function Stagione2627Page() {
               <span className="text-ink">
                 Vaschetta, FWD, GT / LMH (LM+40), Stock e Modificata
               </span>{" "}
-              comprende anche il costo delle gomme.
+              comprende anche il costo delle gomme. La seconda categoria costa
+              sempre {season.fees.twoClasses - season.fees.oneClass}€ in più,
+              a cui si aggiungono le gomme se la categoria le comprende.
             </p>
           </Reveal>
 
@@ -469,6 +471,13 @@ export default function Stagione2627Page() {
                   </div>
                   <div className="mt-2 font-mono text-xs uppercase tracking-widest text-ink-dim">
                     per categoria · gomme comprese
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-white/10 font-mono text-xs uppercase tracking-widest text-ink-dim">
+                    Come seconda categoria{" "}
+                    <span className="text-ink">
+                      +{f.price - season.fees.oneClass + (season.fees.twoClasses - season.fees.oneClass)}€
+                    </span>{" "}
+                    ({season.fees.twoClasses - season.fees.oneClass}€ + {f.price - season.fees.oneClass}€ gomme)
                   </div>
                 </div>
               </Reveal>

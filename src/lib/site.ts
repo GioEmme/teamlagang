@@ -181,6 +181,7 @@ export const site = {
       lateSurcharge: 10,
       // Comunicazione del club (dicembre 2026): quota a categoria, gomme comprese.
       // "LM+40" è la GT / LMH 1/10 (su myrcm "LM +40 Masters").
+      // Seconda categoria: (twoClasses - oneClass) + gomme, cioè price - oneClass.
       withTyres: [
         { classes: ["Vaschetta", "FWD", "GT / LMH (LM+40)"], price: 55 },
         { classes: ["Touring Stock", "Touring Modificata"], price: 58 },
