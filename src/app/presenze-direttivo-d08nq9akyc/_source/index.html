@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenze direttivo RcLandia</title>
+<meta name="claude:search" content="Calendario presenze del direttivo di RcLandia – Team La Gang dal 12 dicembre 2026 al 17 gennaio 2027, con il Trofeo Schumacher e il weekend della Charity Race in evidenza. Un calendario a settimane, da lunedì a domenica, dove ogni giorno mostra il nome di chi è presente in pista e i giorni senza nessuno sono segnati come pista chiusa. Si può filtrare per nome per vedere i propri turni e passare a una versione chiara da stampare. Stile nero e giallo da paddock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("presenze-tema")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<style>
+/* VOICE: club notice board, punchy and practical, made to be screenshotted, printed and shared in the group chat
+   IDEA: the paddock wall calendar: one square per day, the name of who opens the track written big
+   PICTURE: a Monday–Sunday week grid; covered days are yellow name plates, empty days read "Pista chiusa" in quiet grey, race days are chequered blocks
+   COLOUR and TYPE: Team La Gang black #0a0a0a, yellow #ffd500, white (light version: white paper, same yellow plates); Anton for numbers and titles, Space Grotesk for names
+   LAYOUT: header with logos and dates, legend, name filter and actions, 7-column week grid per month */
+:root{color-scheme:dark;--bg:#0a0a0a;--soft:#131313;--elev:#1b1b1b;--we:#161616;--ink:#f5f5f5;--dim:#a3a3a3;--faint:#5a5a5a;--y:#ffd500;--hl:#ffd500;--line:#262626;--red:#ff5a4e;--eb:#222;--ei:#7a7a7a;--out:#1f1f1f;--flagb:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--soft:#f5f5f3;--elev:#ececea;--we:#ebebe8;--ink:#111;--dim:#555;--faint:#9a9a9a;--hl:#111;--line:#d9d9d6;--red:#c8231f;--eb:#e4e4e1;--ei:#7d7d7d;--out:#ececec;--flagb:#000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(3vw,14px) 90px}
+header{display:flex;align-items:center;gap:24px;flex-wrap:wrap;border-bottom:4px solid var(--y);padding-bottom:20px}
+header .logo{width:92px;height:92px;flex:none}
+header .t{flex:1 1 380px}
+h1{font:400 clamp(32px,4.4vw,52px)/1.02 Anton,"Arial Black",sans-serif;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1 b{font-weight:400;color:var(--y)}
+:root[data-theme=light] h1 b{color:#000;background:var(--y);padding:0 .12em;border-radius:3px}
+.sub{margin:6px 0 0;color:var(--dim);font-size:17px}
+.sub strong{color:var(--ink)}
+.rcl{display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--dim);font-size:13px}
+.rcl img{height:26px;width:auto}
+.bar{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin:18px 0 12px;font-size:14px;color:var(--dim)}
+.lg{display:flex;align-items:center;gap:8px}
+.sw{width:22px;height:22px;border-radius:4px;display:inline-block}
+.flag{width:26px;height:18px;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/9px 9px;border:1px solid var(--flagb);border-radius:2px;display:inline-block;flex:none}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 0 14px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lb{font-size:14px;color:var(--dim);margin-right:4px}
+.chip,.btn{font:500 14px "Space Grotesk",sans-serif;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip:hover,.btn:hover{border-color:var(--y)}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--y);color:#000;border-color:var(--y);font-weight:700}
+.act{display:flex;gap:8px;margin-left:auto}
+.btn{border-radius:6px;background:var(--elev)}
+.mine{display:none;margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--soft);border:1px solid var(--y)}
+.mine.on{display:block}
+.mine h2{font:400 20px/1.1 Anton,sans-serif;letter-spacing:.02em;margin:0 0 8px}
+.mine h2 small{font:500 14px "Space Grotesk",sans-serif;color:var(--dim);margin-left:8px}
+.mine ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mine a{display:inline-block;background:var(--y);color:#000;font-weight:700;font-size:15px;text-decoration:none;border-radius:4px;padding:6px 10px}
+.mine p{margin:0;color:var(--dim)}
+
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:13px;color:var(--dim);padding:0 4px 2px;text-transform:lowercase}
+.wd.we{color:var(--ink)}
+.mh{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:18px 0 2px;font:400 26px/1 Anton,sans-serif;letter-spacing:.02em;color:var(--hl)}
+.mh:first-child{margin-top:0}
+.mh span{color:var(--ink)}
+.mh::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--y),rgba(255,213,0,.1))}
+.d .mo{display:none}
+.d{min-height:96px;border-radius:6px;background:var(--soft);border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:4px;scroll-margin:90px}
+.d.out{background:transparent;border:1px dashed var(--out)}
+.d.we{background:var(--we)}
+.dt{display:flex;align-items:baseline;gap:6px}
+.n{font:400 24px/1 Anton,sans-serif;color:var(--ink)}
+.mo{font-size:12px;color:var(--dim);text-transform:lowercase}
+.d.hol .n{color:var(--red)}
+.hn{font-size:11px;color:var(--red);margin-left:auto;text-align:right;line-height:1.2}
+.who{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.pl{background:var(--y);color:#000;border-radius:4px;padding:5px 8px;font-weight:700;font-size:15px;line-height:1.15;border:1px solid var(--y)}
+.pl span{display:block;font-weight:500;font-size:12px}
+.f .pl:not(.on){background:transparent;color:var(--faint);border:1px dashed var(--faint);font-weight:500}
+.f .d.mine-d{box-shadow:0 0 0 2px var(--y)}
+.empty{margin:auto 0;align-self:center;background:var(--eb);border-radius:6px;padding:5px 12px;color:var(--ei);font-size:13px;font-style:italic;text-align:center;white-space:nowrap}
+.d.race{background:repeating-linear-gradient(45deg,rgba(255,213,0,.16) 0 8px,rgba(255,213,0,.06) 8px 16px);border-color:var(--y)}
+:root[data-theme=light] .d.race{background:repeating-linear-gradient(45deg,rgba(255,213,0,.35) 0 8px,rgba(255,213,0,.12) 8px 16px)}
+.rc{margin-top:auto;background:#000;color:var(--y);border:1px solid var(--y);border-radius:4px;padding:5px 7px;font:400 15px/1.1 Anton,sans-serif;letter-spacing:.01em;display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+.rc .flag{border-color:#fff}
+
+.inst{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;display:none;align-items:center;gap:12px;background:var(--elev);color:var(--ink);border:1px solid var(--y);border-radius:10px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.4);font-size:14px;line-height:1.35}
+.inst.on{display:flex}
+.inst img{width:40px;height:40px;border-radius:9px;flex:none}
+.inst p{margin:0;flex:1}
+.inst .btn{background:var(--y);color:#000;border-color:var(--y);font-weight:700}
+.inst .x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:20px;color:var(--dim);flex:none}
+.inst .x:focus-visible{outline:2px solid var(--y)}
+.share{display:inline-block;width:14px;height:16px;vertical-align:-2px;border:2px solid currentColor;border-top:0;border-radius:0 0 3px 3px;position:relative;margin:0 2px}
+.share::before{content:"";position:absolute;left:50%;top:-7px;width:2px;height:12px;background:currentColor;transform:translateX(-50%)}
+.share::after{content:"";position:absolute;left:50%;top:-7px;width:6px;height:6px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:translateX(-50%) rotate(45deg)}
+
+@media screen and (max-width:760px){
+  .cal{grid-template-columns:minmax(0,1fr)}.wd,.d.out{display:none}
+  .d{min-height:0;flex-direction:row;align-items:center;position:relative}
+  .who,.rc{margin:0 0 0 auto}
+  .empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+  .hn{margin-left:0}.d .mo{display:inline}.mh{font-size:22px;margin-top:14px}
+  header .logo{width:64px;height:64px}.rcl{align-items:flex-start}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none}
+  .chips .lb{display:none}.chip{flex:none}
+  .tools{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.act{justify-content:flex-end}
+}
+@media (display-mode:standalone){.inst{display:none!important}}
+@media print{
+  @page{size:A4 landscape;margin:9mm}
+  :root{color-scheme:light;--bg:#fff;--soft:#f5f5f3;--elev:#ececea;--we:#ebebe8;--ink:#111;--dim:#555;--faint:#9a9a9a;--hl:#111;--line:#cfcfcb;--red:#c8231f;--eb:#e6e6e3;--ei:#777;--out:#eee;--flagb:#000}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12px}
+  .wrap{max-width:none;padding:0}
+  h1 b{color:#000;background:var(--y);padding:0 .12em;border-radius:3px}
+  h1{font-size:30px}.sub{font-size:13px;margin-top:2px}
+  header{padding-bottom:8px;border-bottom-width:3px;gap:14px}header .logo{width:54px;height:54px}.rcl img{height:20px}
+  .bar{margin:6px 0 4px;font-size:11px}
+  .tools,.inst,.mine{display:none!important}
+  .cal{gap:3px}.mh{font-size:17px;margin:6px 0 0}.mh:first-child{margin-top:0}.wd{font-size:10px;padding:0 3px}
+  .d{min-height:66px;padding:4px 6px;gap:2px;break-inside:avoid}.n{font-size:16px}
+  .pl{font-size:11.5px;padding:3px 5px}.empty{font-size:10px;padding:2px 8px}.rc{font-size:12px;padding:3px 5px}.hn{font-size:9px}
+  .f .d.mine-d{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="Logo Team La Gang">
+    <div class="t">
+      <h1>Calendario presenze <b>direttivo</b></h1>
+      <p class="sub">Dal <strong>sabato 12 dicembre 2026</strong> a <strong>domenica 17 gennaio 2027</strong> · 20 dicembre <strong>Trofeo Schumacher</strong> · 16–17 gennaio <strong>Charity Race</strong></p>
+    </div>
+    <div class="rcl"><img src="rclandia.png" alt="RcLandia">Team La Gang · direttivo</div>
+  </header>
+
+  <div class="bar">
+    <span class="lg"><span class="sw" style="background:var(--y)"></span>Presente in pista</span>
+    <span class="lg"><span class="sw" style="background:var(--eb);border:1px solid var(--line)"></span>Pista chiusa</span>
+    <span class="lg"><b style="color:var(--red);font-family:Anton,sans-serif;font-weight:400">25</b>Festivo</span>
+    <span class="lg"><span class="flag"></span>Gara</span>
+  </div>
+
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Mostra i turni di"></div>
+    <div class="act">
+      <button class="btn" id="theme" type="button">Versione chiara</button>
+      <button class="btn" id="print" type="button">Stampa</button>
+    </div>
+  </div>
+  <section class="mine" id="mine" aria-live="polite"></section>
+
+  <div class="cal" id="cal"></div>
+</div>
+
+<div class="inst" id="inst" role="dialog" aria-label="Aggiungi alla schermata Home">
+  <img src="/presenze/icon-192.png" alt="">
+  <p id="instText"></p>
+  <button class="btn" id="instBtn" type="button" hidden>Aggiungi</button>
+  <button class="x" id="instX" type="button" aria-label="Chiudi">×</button>
+</div>
+
+<script>
+{
+// Presenze confermate: data → [[numero membro, nota]]
+const members={"01":"Alberto Montecchi","02":"Isacco Fornaciari","03":"Alberto Spadoni","04":"Roberto Petazzoni","05":"Alessandro Davoli","06":"Alessandro Lonardi","07":"Danilo Donadelli","08":"Enrico Rabitti","09":"Giovanni Mauramati"};
+const P={
+  "2026-12-12":[["08"]],"2026-12-13":[["05"]],"2026-12-16":[["04"]],"2026-12-19":[["07"]],"2026-12-23":[["02"]],
+  "2026-12-18":[["01"]],"2026-12-27":[["03"]],"2026-12-28":[["05"]],"2026-12-29":[["04"]],"2026-12-30":[["06"]],
+  "2027-01-02":[["07"]],"2027-01-03":[["08"]],"2027-01-04":[["01"]],"2027-01-05":[["02"]],"2027-01-06":[["09"]],
+  "2027-01-09":[["03"]],"2027-01-10":[["09"]],"2027-01-13":[["01"]],"2027-01-14":[["05"]],"2027-01-15":[["04"]]};
+const HOL={"2026-12-25":"Natale","2026-12-26":"S. Stefano","2027-01-01":"Capodanno","2027-01-06":"Epifania"};
+const RACE={"2026-12-20":"Trofeo Schumacher","2027-01-16":"Charity Race","2027-01-17":"Charity Race"};
+const WD=["lun","mar","mer","gio","ven","sab","dom"];
+const MO=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const MONTHS=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const parse=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const first=new Date(2026,11,12),last=new Date(2027,0,17);
+const surname=m=>members[m].split(" ").slice(1).join(" ");
+const slug=m=>surname(m).toLowerCase();
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+// Calendario
+const cell=d=>{
+  const k=key(d),wd=(d.getDay()+6)%7;
+  const c=["d",wd>4?"we":"",HOL[k]?"hol":"",RACE[k]?"race":""].join(" ");
+  let body;
+  if(RACE[k]) body=`<div class="rc"><span class="flag"></span>${RACE[k]}</div>`;
+  else if(P[k]) body=`<div class="who">${P[k].map(([m,note])=>`<div class="pl" data-m="${m}">${members[m]}${note?`<span>${note}</span>`:""}</div>`).join("")}</div>`;
+  else body=`<div class="empty">Pista chiusa</div>`;
+  return `<div class="${c}" id="g-${k}"><div class="dt"><span class="n">${d.getDate()}</span><span class="mo">${WD[wd]}</span>${HOL[k]?`<span class="hn">${HOL[k]}</span>`:""}</div>${body}</div>`;
+};
+let h="";
+for(let m=new Date(first.getFullYear(),first.getMonth(),1);m<=last;m=new Date(m.getFullYear(),m.getMonth()+1,1)){
+  const a=m<first?first:m, mEnd=new Date(m.getFullYear(),m.getMonth()+1,0), b=mEnd>last?last:mEnd;
+  h+=`<h2 class="mh">${MONTHS[m.getMonth()]} <span>${m.getFullYear()}</span></h2>`;
+  h+=WD.map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("");
+  const s0=add(a,-((a.getDay()+6)%7)), e0=add(b,6-((b.getDay()+6)%7));
+  for(let d=s0;d<=e0;d=add(d,1)) h+=(d<a||d>b)?`<div class="d out" aria-hidden="true"></div>`:cell(d);
+}
+const cal=document.getElementById("cal");
+cal.innerHTML=h;
+
+// Filtro per nome
+const chips=document.getElementById("chips"),mine=document.getElementById("mine");
+const ids=Object.keys(members);
+chips.innerHTML=`<span class="lb">I turni di:</span><button class="chip" type="button" data-m="">Tutti</button>`+ids.map(m=>`<button class="chip" type="button" data-m="${m}" title="${members[m]}">${surname(m)}</button>`).join("");
+let sel="";
+function apply(m,scroll){
+  sel=members[m]?m:"";
+  document.body.classList.toggle("f",!!sel);
+  chips.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===sel)));
+  cal.querySelectorAll(".pl").forEach(p=>p.classList.toggle("on",p.dataset.m===sel));
+  cal.querySelectorAll(".d").forEach(d=>d.classList.toggle("mine-d",!!sel&&!!d.querySelector(".pl.on")));
+  if(sel){
+    const days=Object.keys(P).filter(k=>P[k].some(([x])=>x===sel)).sort();
+    mine.innerHTML=`<h2>Turni di ${members[sel]}<small>${days.length} ${days.length===1?"giorno":"giorni"}</small></h2>`+
+      (days.length?`<ul>${days.map(k=>{const d=parse(k);return `<li><a href="#g-${k}" data-k="${k}">${WD[(d.getDay()+6)%7]} ${d.getDate()} ${MO[d.getMonth()]}</a></li>`}).join("")}</ul>`:`<p>Nessun turno in questo periodo.</p>`);
+  }else mine.innerHTML="";
+  mine.classList.toggle("on",!!sel);
+  store.set("presenze-mio-nome",sel||null);
+  try{history.replaceState(null,"",sel?"#"+slug(sel):location.pathname+location.search)}catch(e){}
+  if(scroll&&sel) mine.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)apply(b.dataset.m===sel?"":b.dataset.m,true)});
+mine.addEventListener("click",e=>{const a=e.target.closest("a[data-k]");if(!a)return;e.preventDefault();document.getElementById("g-"+a.dataset.k)?.scrollIntoView({block:"center",behavior:"smooth"})});
+const fromHash=()=>ids.find(m=>"#"+slug(m)===decodeURIComponent(location.hash).toLowerCase());
+apply(fromHash()||store.get("presenze-mio-nome")||"");
+window.addEventListener("hashchange",()=>{const m=fromHash();if(m)apply(m)});
+
+// Versione chiara / scura e stampa
+const root=document.documentElement,tb=document.getElementById("theme"),pb=document.getElementById("print");
+const setTheme=t=>{if(t==="light")root.dataset.theme="light";else delete root.dataset.theme;tb.textContent=t==="light"?"Versione scura":"Versione chiara";store.set("presenze-tema",t==="light"?"light":null)};
+setTheme(root.dataset.theme==="light"?"light":"dark");
+tb.addEventListener("click",()=>setTheme(root.dataset.theme==="light"?"dark":"light"));
+let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+if(framed) pb.hidden=true; else pb.addEventListener("click",()=>window.print());
+
+// Aggiungi alla schermata Home (solo sul sito, dove la pagina ha il suo manifest)
+const inst=document.getElementById("inst"),it=document.getElementById("instText"),ib=document.getElementById("instBtn");
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const touch=matchMedia("(pointer: coarse)").matches;
+if(document.querySelector('link[rel="manifest"]')&&!standalone&&touch&&!store.get("presenze-home-chiuso")){
+  const sw=document.querySelector('meta[name="presenze-sw"]');
+  if(sw&&"serviceWorker" in navigator) navigator.serviceWorker.register(sw.content,{scope:location.pathname}).catch(()=>{});
+  const ua=navigator.userAgent,ios=!/android/i.test(ua)&&(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1));
+  if(ios){
+    it.innerHTML=`Tienilo a portata di mano: tocca <span class="share" aria-label="Condividi"></span> <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.`;
+    inst.classList.add("on");
+  }
+  let ev=null;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;it.textContent="Aggiungi il calendario alla schermata Home per aprirlo con un tocco.";ib.hidden=false;inst.classList.add("on")});
+  ib.addEventListener("click",async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;inst.classList.remove("on")});
+  window.addEventListener("appinstalled",()=>inst.classList.remove("on"));
+  document.getElementById("instX").addEventListener("click",()=>{inst.classList.remove("on");store.set("presenze-home-chiuso","1")});
+}
+}
+</script>
+</body>
+</html>
