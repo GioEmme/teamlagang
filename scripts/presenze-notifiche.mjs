@@ -80,13 +80,13 @@ async function sendTo(member, payload) {
       continue;
     }
     try {
-      await webpush.sendNotification(
+      const res = await webpush.sendNotification(
         { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
         JSON.stringify(payload),
-        { TTL: 60 * 60 * 12, urgency: "normal" },
+        { TTL: 60 * 60 * 12, urgency: "high" },
       );
       stats.inviate++;
-      console.log(`✓ ${data.membri[s.member] ?? s.member}: ${payload.title}`);
+      console.log(`✓ ${data.membri[s.member] ?? s.member}: ${payload.title} [${new URL(s.endpoint).host} → ${res.statusCode}]`);
     } catch (e) {
       if (e?.statusCode === 404 || e?.statusCode === 410) {
         await sql`DELETE FROM presenze_push WHERE endpoint = ${s.endpoint}`;
