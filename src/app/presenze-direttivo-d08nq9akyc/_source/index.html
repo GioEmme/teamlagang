@@ -43,6 +43,8 @@ h1 b{font-weight:400;color:var(--y)}
 .chip[aria-pressed=true]{background:var(--y);color:#000;border-color:var(--y);font-weight:700}
 .act{display:flex;gap:8px;margin-left:auto}
 .btn{border-radius:6px;background:var(--elev)}
+.nmsg{margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--elev);font-size:15px}
+#notif[aria-pressed=true]{border-color:var(--y);color:var(--hl)}
 .mine{display:none;margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--soft);border:1px solid var(--y)}
 .mine.on{display:block}
 .mine h2{font:400 20px/1.1 Anton,sans-serif;letter-spacing:.02em;margin:0 0 8px}
@@ -98,7 +100,7 @@ h1 b{font-weight:400;color:var(--y)}
   header .logo{width:64px;height:64px}.rcl{align-items:flex-start}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none}
   .chips .lb{display:none}.chip{flex:none}
-  .tools{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.act{justify-content:flex-end}
+  .tools{flex-direction:column;flex-wrap:nowrap;align-items:stretch}.act{flex-wrap:wrap;margin-left:0}.act .btn{flex:1 1 0}.act #notif{flex-basis:100%}
 }
 @media (display-mode:standalone){.inst{display:none!important}}
 @media print{
@@ -111,7 +113,7 @@ h1 b{font-weight:400;color:var(--y)}
   h1{font-size:30px}.sub{font-size:13px;margin-top:2px}
   header{padding-bottom:8px;border-bottom-width:3px;gap:14px}header .logo{width:54px;height:54px}.rcl img{height:20px}
   .bar{margin:6px 0 4px;font-size:11px}
-  .tools,.inst,.mine{display:none!important}
+  .tools,.inst,.mine,.nmsg{display:none!important}
   .cal{gap:3px}.mh{font-size:17px;margin:6px 0 0}.mh:first-child{margin-top:0}.wd{font-size:10px;padding:0 3px}
   .d{min-height:66px;padding:4px 6px;gap:2px;break-inside:avoid}.n{font-size:16px}
   .pl{font-size:11.5px;padding:3px 5px}.empty{font-size:10px;padding:2px 8px}.rc{font-size:12px;padding:3px 5px}.hn{font-size:9px}
@@ -140,10 +142,12 @@ h1 b{font-weight:400;color:var(--y)}
   <div class="tools">
     <div class="chips" id="chips" role="group" aria-label="Mostra i turni di"></div>
     <div class="act">
+      <button class="btn" id="notif" type="button" hidden>Attiva notifiche</button>
       <button class="btn" id="theme" type="button">Versione chiara</button>
       <button class="btn" id="print" type="button">Stampa</button>
     </div>
   </div>
+  <p class="nmsg" id="nmsg" role="status" hidden></p>
   <section class="mine" id="mine" aria-live="polite"></section>
 
   <div class="cal" id="cal"></div>
@@ -158,22 +162,17 @@ h1 b{font-weight:400;color:var(--y)}
 
 <script>
 {
-// Presenze confermate: data → [[numero membro, nota]]
-const members={"01":"Alberto Montecchi","02":"Isacco Fornaciari","03":"Alberto Spadoni","04":"Roberto Petazzoni","05":"Alessandro Davoli","06":"Alessandro Lonardi","07":"Danilo Donadelli","08":"Enrico Rabitti","09":"Giovanni Mauramati"};
-const P={
-  "2026-12-12":[["08"]],"2026-12-13":[["05"]],"2026-12-16":[["04"]],"2026-12-19":[["07"]],"2026-12-23":[["02"]],
-  "2026-12-18":[["01"]],"2026-12-27":[["03"]],"2026-12-28":[["05"]],"2026-12-29":[["04"]],"2026-12-30":[["06"]],
-  "2027-01-02":[["07"]],"2027-01-03":[["08"]],"2027-01-04":[["01"]],"2027-01-05":[["02"]],"2027-01-06":[["09"]],
-  "2027-01-09":[["03"]],"2027-01-10":[["09"]],"2027-01-13":[["01"]],"2027-01-14":[["08"]],"2027-01-15":[["04"]]};
-const HOL={"2026-12-25":"Natale","2026-12-26":"S. Stefano","2027-01-01":"Capodanno","2027-01-06":"Epifania"};
-const RACE={"2026-12-20":"Trofeo Schumacher","2027-01-16":"Charity Race","2027-01-17":"Charity Race"};
+// <dati> riscritto da build.py partendo da presenze.json: modificare lì i turni
+const DATA={"inizio":"2026-12-12","fine":"2027-01-17","membri":{"01":"Alberto Montecchi","02":"Isacco Fornaciari","03":"Alberto Spadoni","04":"Roberto Petazzoni","05":"Alessandro Davoli","06":"Alessandro Lonardi","07":"Danilo Donadelli","08":"Enrico Rabitti","09":"Giovanni Mauramati"},"turni":{"2026-12-12":[["08"]],"2026-12-13":[["05"]],"2026-12-16":[["04"]],"2026-12-18":[["01"]],"2026-12-19":[["07"]],"2026-12-23":[["02"]],"2026-12-27":[["03"]],"2026-12-28":[["05"]],"2026-12-29":[["04"]],"2026-12-30":[["06"]],"2027-01-02":[["07"]],"2027-01-03":[["08"]],"2027-01-04":[["01"]],"2027-01-05":[["02"]],"2027-01-06":[["09"]],"2027-01-09":[["03"]],"2027-01-10":[["09"]],"2027-01-13":[["01"]],"2027-01-14":[["08"]],"2027-01-15":[["04"]]},"festivi":{"2026-12-25":"Natale","2026-12-26":"S. Stefano","2027-01-01":"Capodanno","2027-01-06":"Epifania"},"gare":{"2026-12-20":"Trofeo Schumacher","2027-01-16":"Charity Race","2027-01-17":"Charity Race"}};
+// </dati>
+const members=DATA.membri,P=DATA.turni,HOL=DATA.festivi,RACE=DATA.gare;
 const WD=["lun","mar","mer","gio","ven","sab","dom"];
 const MO=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
 const MONTHS=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const parse=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
-const first=new Date(2026,11,12),last=new Date(2027,0,17);
+const first=parse(DATA.inizio),last=parse(DATA.fine);
 const surname=m=>members[m].split(" ").slice(1).join(" ");
 const slug=m=>surname(m).toLowerCase();
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -203,7 +202,7 @@ cal.innerHTML=h;
 const chips=document.getElementById("chips"),mine=document.getElementById("mine");
 const ids=Object.keys(members);
 chips.innerHTML=`<span class="lb">I turni di:</span><button class="chip" type="button" data-m="">Tutti</button>`+ids.map(m=>`<button class="chip" type="button" data-m="${m}" title="${members[m]}">${surname(m)}</button>`).join("");
-let sel="";
+let sel="",onSel=null;
 function apply(m,scroll){
   sel=members[m]?m:"";
   document.body.classList.toggle("f",!!sel);
@@ -220,7 +219,7 @@ function apply(m,scroll){
   try{history.replaceState(null,"",sel?"#"+slug(sel):location.pathname+location.search)}catch(e){}
   if(scroll&&sel) mine.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)apply(b.dataset.m===sel?"":b.dataset.m,true)});
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;apply(b.dataset.m===sel?"":b.dataset.m,true);if(onSel&&sel)onSel(sel)});
 mine.addEventListener("click",e=>{const a=e.target.closest("a[data-k]");if(!a)return;e.preventDefault();document.getElementById("g-"+a.dataset.k)?.scrollIntoView({block:"center",behavior:"smooth"})});
 const fromHash=()=>ids.find(m=>"#"+slug(m)===decodeURIComponent(location.hash).toLowerCase());
 apply(fromHash()||store.get("presenze-mio-nome")||"");
@@ -237,11 +236,9 @@ if(framed) pb.hidden=true; else pb.addEventListener("click",()=>window.print());
 // Aggiungi alla schermata Home (solo sul sito, dove la pagina ha il suo manifest)
 const inst=document.getElementById("inst"),it=document.getElementById("instText"),ib=document.getElementById("instBtn");
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ua=navigator.userAgent,ios=!/android/i.test(ua)&&(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1));
 const touch=matchMedia("(pointer: coarse)").matches;
 if(document.querySelector('link[rel="manifest"]')&&!standalone&&touch&&!store.get("presenze-home-chiuso")){
-  const sw=document.querySelector('meta[name="presenze-sw"]');
-  if(sw&&"serviceWorker" in navigator) navigator.serviceWorker.register(sw.content,{scope:location.pathname}).catch(()=>{});
-  const ua=navigator.userAgent,ios=!/android/i.test(ua)&&(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1));
   if(ios){
     it.innerHTML=`Tienilo a portata di mano: tocca <span class="share" aria-label="Condividi"></span> <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.`;
     inst.classList.add("on");
@@ -251,6 +248,45 @@ if(document.querySelector('link[rel="manifest"]')&&!standalone&&touch&&!store.ge
   ib.addEventListener("click",async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;inst.classList.remove("on")});
   window.addEventListener("appinstalled",()=>inst.classList.remove("on"));
   document.getElementById("instX").addEventListener("click",()=>{inst.classList.remove("on");store.set("presenze-home-chiuso","1")});
+}
+
+// Notifiche push (solo sul sito, dove la pagina ha la chiave pubblica e il service worker)
+const pk=document.querySelector('meta[name="presenze-push"]')?.content;
+const swUrl=document.querySelector('meta[name="presenze-sw"]')?.content;
+const nb=document.getElementById("notif"),nm=document.getElementById("nmsg");
+const say=t=>{nm.textContent=t;nm.hidden=!t};
+if(swUrl&&"serviceWorker" in navigator){
+  navigator.serviceWorker.register(swUrl,{scope:location.pathname}).catch(()=>{});
+}
+if(pk&&swUrl&&"serviceWorker" in navigator){
+  const API=location.pathname+"/push";
+  const pushOk="PushManager" in window&&"Notification" in window;
+  const b64=x=>{const r=atob((x+"=".repeat((4-x.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+  const ready=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(()=>no(new Error("sw")),8000))]);
+  const getSub=async()=>{if(!pushOk||Notification.permission!=="granted")return null;try{return await (await ready()).pushManager.getSubscription()}catch(e){return null}};
+  const send=async(sub,m)=>{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({member:m,subscription:sub.toJSON()})});if(!r.ok)throw new Error("HTTP "+r.status)};
+  const label=async()=>{const s=await getSub();nb.textContent=s?"Notifiche attive":"Attiva notifiche";nb.setAttribute("aria-pressed",String(!!s));return s};
+  nb.hidden=false;label();
+  let busy=false;
+  nb.addEventListener("click",async()=>{
+    if(busy)return;busy=true;
+    try{
+      if(!pushOk){say(ios&&!standalone?"Su iPhone le notifiche funzionano solo dall'icona sulla Home: tocca Condividi, poi Aggiungi alla schermata Home, e riapri il calendario da lì.":"Questo browser non supporta le notifiche.");return}
+      const cur=await getSub();
+      if(cur){
+        try{await fetch(API,{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:cur.endpoint})})}catch(e){}
+        await cur.unsubscribe().catch(()=>{});await label();say("Notifiche disattivate su questo telefono.");return;
+      }
+      if(!sel){say("Prima scegli il tuo nome nella riga \"I turni di\": le notifiche arrivano per i tuoi turni.");chips.querySelector('.chip[data-m]:not([data-m=""])')?.focus();return}
+      const perm=await Notification.requestPermission();
+      if(perm!=="granted"){say("Permesso non concesso. Puoi riattivarlo dalle impostazioni del telefono, alla voce notifiche del browser o dell'app.");return}
+      const sub=await (await ready()).pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(pk)});
+      await send(sub,sel);await label();
+      say(`Fatto: riceverai un promemoria la sera prima dei turni di ${members[sel]} e un avviso se cambiano.`);
+    }catch(e){say("Non sono riuscito ad attivare le notifiche. Riprova tra poco.")}
+    finally{busy=false}
+  });
+  onSel=async m=>{const s=await getSub();if(!s)return;try{await send(s,m);say(`Le notifiche ora arrivano per i turni di ${members[m]}.`)}catch(e){}};
 }
 }
 </script>

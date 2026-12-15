@@ -1,0 +1,78 @@
+name: presenze notifiche
+
+# Notifiche push del calendario presenze del direttivo.
+# - ogni sera alle 19 (ora italiana d'inverno): promemoria a chi è di turno domani
+# - quando cambia presenze.json su main: avviso a chi ha turni aggiunti o tolti
+# - a mano (Run workflow): notifica di prova a un membro
+on:
+  schedule:
+    - cron: "0 18 * * *" # 18:00 UTC = 19:00 CET
+  push:
+    branches: [main]
+    paths:
+      - "src/app/presenze-direttivo-d08nq9akyc/_source/presenze.json"
+  workflow_dispatch:
+    inputs:
+      membro:
+        description: "Numero del membro per la notifica di prova (01-09)"
+        required: true
+        default: "09"
+
+concurrency:
+  group: presenze-notifiche
+  cancel-in-progress: false
+
+jobs:
+  notifiche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      DATI: src/app/presenze-direttivo-d08nq9akyc/_source/presenze.json
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Promemoria di domani
+        if: github.event_name == 'schedule'
+        run: node scripts/presenze-notifiche.mjs promemoria
+
+      - name: Notifica di prova
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/presenze-notifiche.mjs prova --membro="${{ github.event.inputs.membro }}"
+
+      - name: Turni di prima della modifica
+        if: github.event_name == 'push'
+        run: |
+          git fetch --depth=1 origin "${{ github.event.before }}" || true
+          if git show "${{ github.event.before }}:$DATI" > /tmp/prima.json 2>/dev/null; then
+            echo "trovato"
+          else
+            echo '{"turni":{}}' > /tmp/prima.json
+          fi
+
+      - name: Attendi che il sito pubblichi i nuovi turni
+        if: github.event_name == 'push'
+        run: |
+          want=$(sha1sum "$DATI" | cut -c1-12)
+          for i in $(seq 1 40); do
+            got=$(curl -s https://teamlagang.it/presenze-direttivo-d08nq9akyc | grep -o 'presenze-versione" content="[0-9a-f]*' | grep -o '[0-9a-f]*$' || true)
+            if [ "$got" = "$want" ]; then echo "online: $got"; exit 0; fi
+            sleep 15
+          done
+          echo "::warning::Il sito non mostra ancora la versione $want (html.ts rigenerato?). Invio comunque."
+
+      - name: Avviso modifiche
+        if: github.event_name == 'push'
+        run: node scripts/presenze-notifiche.mjs modifiche --prima=/tmp/prima.json

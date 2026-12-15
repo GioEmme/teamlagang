@@ -217,6 +217,25 @@ export const mrSyncRuns = pgTable("mr_sync_runs", {
   errorMessage: text("error_message"),
 });
 
+// Iscrizioni alle notifiche del calendario presenze del direttivo.
+// Una riga per telefono (endpoint del servizio push), legata al membro scelto nel filtro.
+export const presenzePush = pgTable(
+  "presenze_push",
+  {
+    endpoint: text("endpoint").primaryKey(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    member: char("member", { length: 2 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("presenze_push_member_idx").on(t.member)],
+);
+
 // ---------------- types ----------------
 
 export type User = typeof users.$inferSelect;
@@ -228,4 +247,5 @@ export type VerificationToken = typeof verificationTokens.$inferSelect;
 export type MrEvent = typeof mrEvents.$inferSelect;
 export type MrChampionship = typeof mrChampionships.$inferSelect;
 export type MrStanding = typeof mrStandings.$inferSelect;
+export type PresenzePush = typeof presenzePush.$inferSelect;
 export type MrRoundResult = typeof mrRoundResults.$inferSelect;
