@@ -122,13 +122,17 @@ export default async function EventiPage({
                 const past = isPast(e);
                 const regOpen = e.registrationStatus === "open" && !past;
                 const report = past ? site.season.reports[e.myrcmId] : undefined;
-                const hudy = site.season.eventThemes[e.myrcmId] === "hudy";
+                const theme = site.season.eventThemes[e.myrcmId];
+                const hudy = theme === "hudy";
+                const schumacher = theme === "schumacher";
                 return (
                   <Reveal key={e.myrcmId}>
                     <div
                       className={
                         hudy
                           ? "event-hudy grid grid-cols-12 gap-4 py-6 md:py-8 px-4 md:px-6"
+                          : schumacher
+                          ? "event-schumacher grid grid-cols-12 gap-4 py-6 md:py-8 px-4 md:px-6"
                           : "grid grid-cols-12 gap-4 py-6 md:py-8 px-2 md:px-4 hover:bg-bg-elev transition-colors"
                       }
                     >
@@ -138,6 +142,8 @@ export default async function EventiPage({
                             "inline-flex items-center font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 border " +
                             (hudy
                               ? "text-[#ec129c] border-[#ec129c]/70 bg-[#120f24]/60"
+                              : schumacher
+                              ? "text-white border-[#003071] bg-[#003071]"
                               : past
                               ? "text-ink-faint border-white/15 bg-white/[0.02]"
                               : "text-yellow border-yellow/40 bg-yellow/5")
@@ -148,13 +154,18 @@ export default async function EventiPage({
                         <time
                           className={
                             "font-mono text-sm " +
-                            (hudy ? "text-[#0ab8f9]" : past ? "text-ink-dim" : "text-yellow")
+                            (hudy ? "text-[#0ab8f9]" : schumacher ? "text-[#003071]" : past ? "text-ink-dim" : "text-yellow")
                           }
                         >
                           {fmtDate(e.startDate)}
                         </time>
                       </div>
-                      <div className="col-span-12 md:col-span-7 flex items-center gap-4">
+                      <div
+                        className={
+                          "col-span-12 md:col-span-7 flex items-center gap-4" +
+                          (schumacher ? " flex-wrap md:flex-nowrap" : "")
+                        }
+                      >
                         {hudy ? (
                           <Image
                             src="/articoli/hudy-2026/img/hudy-series.jpg"
@@ -163,12 +174,21 @@ export default async function EventiPage({
                             height={64}
                             className="event-hudy-logo shrink-0"
                           />
+                        ) : schumacher ? (
+                          <Image
+                            src="/articoli/schumacher-2026/img/schumacher-logo.png"
+                            alt="Schumacher Racing"
+                            width={484}
+                            height={206}
+                            sizes="170px"
+                            className="event-schumacher-logo shrink-0"
+                          />
                         ) : null}
                         <div>
                         <div
                           className={
                             "text-display text-2xl md:text-3xl leading-tight " +
-                            (hudy ? "event-hudy-title" : past ? "text-ink-dim" : "text-ink")
+                            (hudy ? "event-hudy-title" : schumacher ? "event-schumacher-title" : past ? "text-ink-dim" : "text-ink")
                           }
                         >
                           {e.name}
@@ -216,6 +236,8 @@ export default async function EventiPage({
                             className={
                               hudy
                                 ? "btn-hudy inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest font-semibold"
+                                : schumacher
+                                ? "btn-schumacher inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest font-semibold"
                                 : "inline-flex items-center gap-2 px-3 py-1.5 border border-yellow/50 text-yellow font-mono text-[10px] uppercase tracking-widest font-semibold hover:bg-yellow hover:text-bg transition-colors"
                             }
                           >

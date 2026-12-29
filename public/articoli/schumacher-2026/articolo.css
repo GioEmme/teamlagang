@@ -1,0 +1,44 @@
+/* Articoli Schumacher GP: stessa palette della pagina principale (bianco, rosso, blu, nero) */
+:root{--paper:#fff;--soft:#f2f4f7;--line:#cfd5dc;--red:#d90f1c;--blue:#1962a1;--navy:#003071;--black:#141414;--ink:#1b1b1b;--muted:#586069;
+  --f-heavy:"Archivo","Helvetica Neue",Arial,sans-serif;--f-cond:"Pathway Gothic One","Arial Narrow",sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-heavy);font-size:1.1rem;line-height:1.68}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+p,h1,h2,figure,ol{margin:0}
+main{max-width:46rem;margin:0 auto;padding:0 16px 4rem}
+.top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem 1.1rem;padding:1.1rem 0}
+.top .rcl{height:28px;width:auto;border-radius:3px}
+.top .host{font-family:var(--f-cond);font-size:1.5rem;line-height:1;color:var(--muted)}
+.top .sch{height:72px;width:auto}
+.catnav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.catnav a,.catnav span{font-family:var(--f-cond);font-size:1.3rem;line-height:1;padding:.4rem .8rem;border-radius:6px;border:2px solid var(--black);color:var(--ink);text-decoration:none}
+.catnav a:hover{background:var(--soft)}
+.catnav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.catnav a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}
+.catnav span{border:2px dashed var(--line);color:var(--muted)}
+header{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#f6f7f9;padding:2rem 1.8rem}
+.fan{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header .cat{font-family:var(--f-heavy);font-style:italic;font-weight:900;font-stretch:110%;font-size:1.5rem;line-height:1;color:var(--red)}
+h1{font-style:italic;font-weight:900;font-stretch:110%;font-size:clamp(2.3rem,8vw,4rem);line-height:.98;letter-spacing:-.03em;color:var(--navy);margin:.6rem 0 1rem;max-width:11ch}
+.dek{font-size:1.2rem;line-height:1.5}
+.meta{margin-top:1rem;font-family:var(--f-cond);font-size:1.4rem;line-height:1.15}
+section{display:flex;flex-direction:column;gap:1.15rem;margin-top:2.8rem}
+h2{font-style:italic;font-weight:900;font-stretch:110%;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1;letter-spacing:-.02em;color:var(--black);padding-bottom:.55rem;border-bottom:5px solid var(--red)}
+.stat{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.4rem;padding:1.1rem 1.4rem;background:var(--navy);color:#fff;border-radius:14px}
+.stat b{font-style:italic;font-weight:900;font-size:clamp(2.3rem,8vw,3.2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{flex:1 1 14rem;font-size:1.02rem;line-height:1.4}
+figure{border:2px solid var(--black);border-radius:14px;overflow:hidden;background:var(--paper)}
+figure video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+figure img{width:100%}
+figcaption{border-top:5px solid var(--red);padding:.75rem 1.1rem .9rem;font-size:1rem;line-height:1.45}
+figcaption b{display:block}
+figcaption small{display:block;color:var(--muted);font-size:.85rem}
+.podium{list-style:none;padding:0;display:grid;gap:.6rem}
+.podium li{display:flex;align-items:baseline;gap:1rem;padding:.7rem 1.2rem;background:var(--soft);border-radius:10px;flex-wrap:wrap}
+.podium b{font-style:italic;font-weight:900;font-size:1.7rem;line-height:1;color:var(--red)}
+.podium strong{font-size:1.15rem}
+.podium span{color:var(--muted);font-size:1rem}
+.others{color:var(--muted);font-size:1rem}
+footer{margin-top:3rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+@media (max-width:760px){header{padding:10.4rem 1.3rem 1.6rem}.fan{transform:translateY(-1.5rem) scale(1,1.02)}}

@@ -512,3 +512,39 @@ html.lenis body {
   filter: brightness(1.12);
   box-shadow: 0 0 18px rgba(236, 18, 156, 0.55);
 }
+
+/* ------------------------------------------------------------------
+   Evento con grafica Schumacher in /eventi (stessa palette del report
+   public/articoli/schumacher-2026: bianco, rosso, blu, raggi grigi)
+   ------------------------------------------------------------------ */
+.event-schumacher {
+  position: relative;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, #d90f1c 72%, #003071 72%) left bottom / 100% 5px no-repeat,
+    repeating-conic-gradient(from 0deg at 88% 8%, #f6f7f9 0deg 9deg, #e6e9ed 9deg 18deg);
+  color: #1b1b1b;
+}
+.event-schumacher .text-ink-dim,
+.event-schumacher .text-ink-faint {
+  color: #3d454e;
+}
+.event-schumacher-title {
+  color: #003071;
+}
+.event-schumacher-logo {
+  width: 170px;
+  height: auto;
+}
+.btn-schumacher {
+  color: #fff;
+  border-radius: 4px;
+  background: #d90f1c;
+  transition: background 0.2s ease;
+}
+.btn-schumacher:hover,
+.btn-schumacher:focus-visible {
+  background: #003071;
+}

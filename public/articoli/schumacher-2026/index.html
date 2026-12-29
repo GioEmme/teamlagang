@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schumacher GP 2026 · RcLandia</title>
+<meta name="description" content="Lo Schumacher GP 2026 a RcLandia, Scandiano: sei categorie, i dieci anni con Treerremodellismo e l'estrazione dei premi.">
+<meta property="og:title" content="Schumacher GP 2026 · RcLandia">
+<meta property="og:description" content="Sei categorie raccontate finale dopo finale, e una festa per dieci anni insieme.">
+<meta property="og:image" content="https://teamlagang.it/articoli/schumacher-2026/img/gruppo.jpg">
+<meta property="og:url" content="https://teamlagang.it/articoli/schumacher-2026/index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100,400;0,100,600;1,110,900&family=Pathway+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* Look Schumacher: fondo bianco come racing-cars.com, rosso del logo, blu del sito,
+   Pathway Gothic One (il font del sito) per le etichette. Dalle locandine degli "Schumacher GP":
+   GP bianco bordato di nero, ventaglio grigio. */
+:root{
+  --paper:#fff; --soft:#f2f4f7; --line:#cfd5dc;
+  --red:#d90f1c; --blue:#1962a1; --navy:#003071; --black:#141414;
+  --ink:#1b1b1b; --muted:#586069;
+  --f-heavy:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-cond:"Pathway Gothic One","Arial Narrow",sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--f-body);font-size:1.06rem;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+main{max-width:72rem;margin:0 auto;padding:0 16px 4rem}
+h2,h3,p{margin:0}
+
+.top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem 1.1rem;padding:1.1rem 0}
+.top .rcl{height:28px;width:auto;border-radius:3px}
+.top .host{font-family:var(--f-cond);font-size:1.5rem;line-height:1;color:var(--muted)}
+.top .sch{height:72px;width:auto}
+
+/* testata: ventaglio e foto con taglio diagonale, senza cornice */
+.hero{--cut:7rem;position:relative;border-radius:18px;overflow:hidden;background:#f6f7f9}
+.poster{position:relative;display:grid;align-content:end;min-height:27rem;padding:2.2rem 2.4rem 6.6rem;isolation:isolate}
+.fan{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero h1{margin:0;font-family:var(--f-heavy);font-style:italic;font-weight:900;font-stretch:110%;line-height:.86;letter-spacing:-.03em}
+.hero h1 .su{display:block;font-size:clamp(1.9rem,6.4vw,4rem);color:var(--red);letter-spacing:-.02em}
+.hero h1 .gp{display:inline-block;font-size:clamp(6.5rem,23vw,14rem);color:#fff;-webkit-text-stroke:.13em var(--black);paint-order:stroke fill;padding:.04em .1em .06em .06em;margin-left:-.02em}
+.hero h1 .yr{font-size:clamp(2.2rem,8vw,5rem);color:var(--navy);letter-spacing:-.02em}
+.hero .when{margin-top:1rem;font-family:var(--f-cond);font-size:clamp(1.5rem,4vw,2rem);line-height:1.15}
+.hero .shot{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 60%;margin-top:calc(-1*var(--cut));position:relative;clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+.dek{max-width:44rem;margin:1.6rem auto 0;text-align:center;font-size:1.2rem;line-height:1.55}
+
+/* numeri in riga, separati da stecche inclinate */
+.nums{display:flex;justify-content:center;flex-wrap:wrap;margin:1.8rem 0 0;padding:0;list-style:none}
+.nums li{display:flex;align-items:center;gap:.7rem;padding:.2rem 2.2rem;position:relative}
+.nums li+li::before{content:"";position:absolute;left:0;top:10%;bottom:10%;width:5px;background:var(--red);transform:skewX(-14deg)}
+.nums b{font-family:var(--f-heavy);font-style:italic;font-weight:900;font-size:3.4rem;line-height:1;color:var(--navy);letter-spacing:-.03em}
+.nums span{font-family:var(--f-cond);font-size:1.6rem;line-height:1}
+
+section{margin-top:3.6rem}
+.head{font-family:var(--f-heavy);font-style:italic;font-weight:900;font-stretch:110%;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1;letter-spacing:-.02em;color:var(--black);padding-bottom:.6rem;margin-bottom:1.4rem;border-bottom:5px solid var(--red)}
+
+/* dieci anni insieme */
+.anni{background:var(--navy);color:#fff;border-radius:18px;overflow:hidden}
+.anni figure{margin:0}
+.anni img{width:100%}
+.anni figcaption{padding:.6rem 2.4rem;background:#00234f;font-size:.95rem;color:#c9d8ec}
+.anni .body{display:grid;grid-template-columns:auto 1fr;gap:1.4rem 2.6rem;padding:2.2rem 2.4rem 2.4rem;align-items:start}
+.anni h2{font-family:var(--f-heavy);font-style:italic;font-weight:900;font-stretch:110%;line-height:.9;letter-spacing:-.03em;font-size:clamp(2.2rem,6vw,3.4rem)}
+.anni h2 b{display:block;font-size:2.9em;line-height:.8;color:#fff;-webkit-text-stroke:.09em var(--red);paint-order:stroke fill;padding:.04em .08em .08em .05em}
+.anni .txt{max-width:40rem}
+.anni .txt p+p{margin-top:.9rem}
+.anni .grazie{font-weight:600}
+
+/* trafiletto direttore di gara */
+.debutto{margin-top:1.4rem;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;background:var(--soft);border-radius:18px;overflow:hidden}
+.debutto figure{margin:0;padding:1.6rem 0 1.6rem 1.6rem}
+.debutto figure img{width:100%;border-radius:12px}
+.debutto figcaption{padding-top:.6rem;font-size:.9rem;color:var(--muted)}
+.debutto .txt{padding:1.8rem 2rem;align-self:center}
+.debutto h2{font-family:var(--f-heavy);font-style:italic;font-weight:900;font-stretch:110%;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.05;letter-spacing:-.02em;color:var(--red);margin-bottom:.8rem}
+.debutto p+p{margin-top:.8rem}
+
+/* card */
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.card{display:flex;flex-direction:column;height:100%;border:2px solid var(--black);border-radius:14px;overflow:hidden;background:var(--paper);color:var(--ink);text-decoration:none}
+a.card{transition:transform .15s ease}
+a.card:hover{transform:translateY(-3px)}
+a.card:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.card>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .txt{padding:1rem 1.2rem 1.2rem;border-top:5px solid var(--red);flex:1}
+.card h3{font-family:var(--f-heavy);font-style:italic;font-weight:900;font-stretch:110%;font-size:1.65rem;line-height:1.05;letter-spacing:-.02em}
+.card .win{margin-top:.35rem}
+.card .soon{margin-top:.5rem;font-family:var(--f-cond);font-size:1.3rem;line-height:1.1;color:var(--blue)}
+.duo{position:relative;display:block;aspect-ratio:16/9;background:var(--black);overflow:hidden}
+.duo img{position:absolute;top:0;height:100%;width:54%;object-fit:cover}
+.duo .fa{left:0;clip-path:polygon(0 0,100% 0,89.81% 48%,95.37% 48%,85.19% 100%,0 100%)}
+.duo .fb{right:0;clip-path:polygon(14.81% 0,100% 0,100% 100%,0 100%,10.19% 48%,4.63% 48%)}
+.duo svg{position:absolute;inset:0;width:100%;height:100%}
+.duo polyline{fill:none;vector-effect:non-scaling-stroke}
+.duo .g{stroke:#fff;stroke-width:10}.duo .b{stroke:var(--red);stroke-width:5}
+.duo span{position:absolute;bottom:.6rem;padding:.25rem .6rem;border-radius:4px;background:var(--black);color:#fff;font-family:var(--f-cond);font-size:1.15rem;line-height:1.1}
+.duo .ta{left:.6rem}.duo .tb{right:.6rem}
+
+/* estrazione */
+.premi{display:grid;grid-template-columns:1.55fr 1fr;gap:1.4rem;align-items:stretch}
+.premi img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.premi .side{background:var(--soft);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem}
+
+.auto{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem}
+.auto img{width:100%;border-radius:14px}
+
+footer{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+
+@media (max-width:760px){
+  .poster{min-height:23.5rem;padding:1.4rem 1.2rem 3.8rem}
+  .hero .shot{aspect-ratio:16/9}
+  .hero{--cut:2.8rem}
+  .nums li{padding:.2rem 1.1rem;flex-direction:column;gap:.15rem}
+  .nums b{font-size:2.6rem}.nums span{font-size:1.35rem}
+  .anni .body{grid-template-columns:1fr;padding:1.5rem 1.2rem 1.7rem}
+  .anni figcaption{padding:.6rem 1.2rem}
+  .debutto{grid-template-columns:1fr}.debutto figure{padding:0}.debutto figure img{border-radius:0}.debutto figcaption{padding:.6rem 1.2rem 0}.debutto .txt{padding:1.4rem 1.2rem 1.6rem}
+  .cards{grid-template-columns:1fr}
+  .premi,.auto{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img class="rcl" src="/rclandia-logo.png" alt="RcLandia" width="1090" height="157"><span class="host">ospita</span><img class="sch" src="img/schumacher-logo.png" alt="Schumacher, racing-cars.com" width="484" height="206"></div>
+
+<header class="hero">
+  <div class="poster">
+    <svg class="fan" viewBox="0 0 1200 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><polygon fill="#e9ebee" points="1120,150 -101,2446 -386,2269"/><polygon fill="#d5d9de" points="1120,150 -430,2237 -686,2020"/><polygon fill="#c3c8ce" points="1120,150 -725,1982 -945,1729"/><polygon fill="#dfe2e6" points="1120,150 -978,1686 -1158,1403"/><polygon fill="#cdd2d8" points="1120,150 -1184,1355 -1320,1048"/><polygon fill="#eceef0" points="1120,150 -1338,996 -1427,673"/><polygon fill="#d9dde1" points="1120,150 -1437,619 -1476,286"/><polygon fill="#c8cdd3" points="1120,150 -1479,232 -1468,-104"/><polygon fill="#003071" points="1120,150 800,0 890,0"/><polygon fill="#d90f1c" points="1120,150 910,0 985,0"/><polygon fill="#003071" points="1120,150 1160,0 1200,0 1200,40"/><polygon fill="#d90f1c" points="1120,150 1060,0 1130,0"/></svg>
+    <h1><span class="su">Schumacher</span> <span class="gp">GP</span> <span class="yr">2026</span></h1>
+    <p class="when">Domenica 20 dicembre 2026, RcLandia, Scandiano (RE)</p>
+  </div>
+  <img class="shot" src="img/gruppo.jpg" alt="I piloti dello Schumacher GP dietro le auto schierate in pista" width="1024" height="576">
+</header>
+
+<p class="dek">Sei categorie, una domenica di finali e una festa cominciata il giorno prima: lo Schumacher GP a RcLandia, raccontato finale dopo finale.</p>
+<ul class="nums">
+  <li><b>6</b><span>categorie</span></li>
+  <li><b>21</b><span>finali</span></li>
+  <li><b>49</b><span>iscrizioni</span></li>
+</ul>
+
+<section class="anni" aria-labelledby="anni-t">
+  <figure><img src="img/dieci-anni.jpg" alt="Alessandro Rampini, Roberto Rampini e Alberto Montecchi dietro la tavola del rinfresco" width="1600" height="900"><figcaption>Da sinistra Alessandro Rampini, Roberto Rampini e Alberto Montecchi al rinfresco di sabato 19 dicembre.</figcaption></figure>
+  <div class="body">
+    <h2 id="anni-t"><b>10</b> anni insieme</h2>
+    <div class="txt">
+      <p>La festa è cominciata il giorno prima. Sabato 19 dicembre, alla vigilia della gara, Treerremodellismo ha offerto un rinfresco in pista per i dieci anni di collaborazione con RcLandia. A fare gli onori di casa i titolari, Alessandro e Roberto Rampini, insieme ad Alberto Montecchi, presidente del Team La Gang.</p>
+      <p>«Grazie a tutti voi che avete festeggiato con noi questi primi 10 anni di collaborazione», ha scritto Alessandro. Quel "primi" ci piace: vuol dire che ne arriveranno altri.</p>
+      <p>E la domenica, posati i bicchieri, tutti e tre in pista: Alessandro e Montecchi nella 1/12 LMH, Roberto nella LM +40 Masters. E sul podio ci sono saliti in due: Montecchi terzo, Roberto secondo.</p>
+      <p class="grazie">Grazie a Treerremodellismo da tutto il Team La Gang.</p>
+    </div>
+  </div>
+</section>
+
+<section class="debutto" aria-labelledby="deb-t">
+  <figure><img src="img/ciavolino.jpg" alt="Gianluigi Ciavolino campione italiano ACI Sport nella Touring Stock" loading="lazy" width="1920" height="1080"><figcaption>Campione italiano Touring Stock ad Arezzo, settembre 2026. Foto Redaelli.</figcaption></figure>
+  <div class="txt">
+    <h2 id="deb-t">Da campione italiano a Direttore di Gara</h2>
+    <p>A settembre, ad Arezzo, <b>Gianluigi Ciavolino</b> ha vinto il titolo italiano ACI Sport della Touring Stock, inseguito a lungo e festeggiato in lacrime.</p>
+    <p>Ma quel titolo ha un prezzo: per regolamento chi vince l'Italiano Stock, nei tre anni successivi, deve passare alla Modificata. Gianluigi l'ha provata, ma non è nelle sue corde. Così ha scelto un altro modo per restare in pista: dirigere le gare.</p>
+    <p>Lo Schumacher GP è stato il suo debutto da Direttore di Gara ufficiale, e siamo contenti che sia successo proprio da noi, a RcLandia. Buona la prima!</p>
+  </div>
+</section>
+
+<section aria-labelledby="rep-t">
+  <h2 class="head" id="rep-t">Le sei categorie</h2>
+  <ul class="cards">
+    <li><a class="card" href="lmh/index.html"><div class="duo"><img class="fa" style="object-position:57% 50%" src="lmh/clips/podio.jpg" alt="Il podio della Finale A della 1/12 LMH" loading="lazy" width="1024" height="576"><img class="fb" style="object-position:66% 50%" src="lmh/clips/podio-b.jpg" alt="Il podio della Finale B della 1/12 LMH" loading="lazy" width="1024" height="576"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="g" points="54,0 48.5,48 51.5,48 46,100"/><polyline class="b" points="54,0 48.5,48 51.5,48 46,100"/></svg><span class="ta">Finale A</span><span class="tb">Finale B</span></div><div class="txt"><h3>1/12 LMH</h3><p class="win">Vince <b>Marcello Galli</b></p><p class="soon">Vince anche chi aspetta</p></div></a></li>
+    <li><a class="card" href="stock-17-5/index.html"><div class="duo"><img class="fa" style="object-position:44% 50%" src="stock-17-5/clips/podio.jpg" alt="Il podio della Finale A della Stock 17.5" loading="lazy" width="1024" height="576"><img class="fb" style="object-position:60% 50%" src="stock-17-5/clips/podio-b.jpg" alt="Il podio della Finale B della Stock 17.5" loading="lazy" width="1024" height="576"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="g" points="54,0 48.5,48 51.5,48 46,100"/><polyline class="b" points="54,0 48.5,48 51.5,48 46,100"/></svg><span class="ta">Finale A</span><span class="tb">Finale B</span></div><div class="txt"><h3>Stock 17.5</h3><p class="win">Vince <b>Mattia Collina</b></p><p class="soon">Collina la chiude in due</p></div></a></li>
+    <li><a class="card" href="1-12/index.html"><img src="1-12/clips/podio.jpg" alt="Il podio della 1/12" loading="lazy" width="1024" height="576"><div class="txt"><h3>1/12</h3><p class="win">Vince <b>Orlando Fenili</b></p><p class="soon">Tre su tre per Orlando Fenili</p></div></a></li>
+    <li><a class="card" href="masters/index.html"><img src="masters/clips/podio.jpg" alt="Il podio della LM +40 Masters" loading="lazy" width="1024" height="576"><div class="txt"><h3>LM +40 Masters</h3><p class="win">Vince <b>Massimo Ghidini</b></p><p class="soon">Ghidini e Rampini, due a uno</p></div></a></li>
+    <li><a class="card" href="fwd/index.html"><img src="fwd/clips/podio.jpg" alt="Il podio della FWD" loading="lazy" width="1024" height="576"><div class="txt"><h3>FWD</h3><p class="win">Vince <b>Carlo Mastursi</b></p><p class="soon">Mastursi davanti a tutti</p></div></a></li>
+    <li><a class="card" href="vaschetta/index.html"><img src="vaschetta/clips/podio.jpg" alt="Il podio della Vaschetta" loading="lazy" width="1024" height="576"><div class="txt"><h3>Vaschetta</h3><p class="win">Vince <b>Massimo Ghidini</b></p><p class="soon">Ghidini non ne lascia una</p></div></a></li>
+  </ul>
+  <div class="auto"><img src="img/auto-1.jpg" alt="Le carrozzerie della 1/12 e della LMH schierate in pista" loading="lazy" width="1024" height="576"><img src="img/auto-2.jpg" alt="Altre auto schierate in pista prima della gara" loading="lazy" width="1024" height="576"></div>
+</section>
+
+<section aria-labelledby="pre-t">
+  <h2 class="head" id="pre-t">L'estrazione dei premi</h2>
+  <div class="premi">
+    <img src="img/premi.jpg" alt="Il tavolo dei premi: scatole di montaggio, borse, cappellini e ricambi" loading="lazy" width="1024" height="576">
+    <div class="side">
+      <p>Finite le gare, il tavolo a bordo pista si è riempito: scatole di montaggio, borse, cappellini, ricambi. E le targhe dello Schumacher GP pronte per i podi.</p>
+      <p>Poi l'estrazione. La Icon 2 è andata ai fratelli Fenili, la Mi10 a Gianluigi Ciavolino: per il Direttore di Gara al debutto, una domenica da ricordare due volte.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Classifiche dai report ufficiali di cronometraggio MyRCM. Il logo Schumacher è del rispettivo proprietario. <a href="https://teamlagang.it/">Torna a teamlagang.it</a>.</footer>
+</main>
+</body>
+</html>
