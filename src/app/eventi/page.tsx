@@ -122,6 +122,7 @@ export default async function EventiPage({
                 const past = isPast(e);
                 const regOpen = e.registrationStatus === "open" && !past;
                 const report = past ? site.season.reports[e.myrcmId] : undefined;
+                const name = site.season.eventNames[e.myrcmId] ?? e.name;
                 const theme = site.season.eventThemes[e.myrcmId];
                 const hudy = theme === "hudy";
                 const schumacher = theme === "schumacher";
@@ -191,7 +192,7 @@ export default async function EventiPage({
                             (hudy ? "event-hudy-title" : schumacher ? "event-schumacher-title" : past ? "text-ink-dim" : "text-ink")
                           }
                         >
-                          {e.name}
+                          {name}
                         </div>
                         {e.endDate && e.endDate !== e.startDate ? (
                           <div className="mt-1 font-mono text-[11px] uppercase tracking-widest text-ink-faint">
@@ -232,7 +233,7 @@ export default async function EventiPage({
                         {report ? (
                           <ReportModal
                             href={report}
-                            title={`Report · ${e.name}`}
+                            title={`Report · ${name}`}
                             className={
                               hudy
                                 ? "btn-hudy inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest font-semibold"

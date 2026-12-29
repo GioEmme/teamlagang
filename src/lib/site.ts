@@ -168,7 +168,7 @@ export const site = {
       { date: "25 Ottobre 2026", title: "2ª Prova Italian Indoor Series ’26/27", round: 2, iis: true },
       { date: "15 Novembre 2026", title: "3ª Prova Italian Indoor Series ’26/27", round: 3, iis: true },
       { date: "29 Novembre 2026", title: "Trofeo Hudy Series" },
-      { date: "20 Dicembre 2026", title: "Trofeo Schumacher" },
+      { date: "20 Dicembre 2026", title: "Schumacher GP" },
       { date: "16/17 Gennaio 2027", title: "Charity Race ’27", charity: true },
       { date: "7 Febbraio 2027", title: "4ª Prova Italian Indoor Series ’26/27", round: 4, iis: true },
       { date: "28 Febbraio 2027", title: "Campionato Italiano Indoor - ACI", label: "Gara titolata" },
@@ -200,6 +200,10 @@ export const site = {
       100936: "hudy",
       100937: "schumacher",
     } as Record<number, "hudy" | "schumacher">,
+    // Nome da mostrare al posto di quello registrato su myrcm.
+    eventNames: {
+      100937: "Schumacher GP 2026",
+    } as Record<number, string>,
     paymentEmail: "info@teamlagang.it",
   },
   social: {
